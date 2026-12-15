@@ -64,6 +64,7 @@ export const custodyChecks: string[] = [
  * discounting, so this section does not round in our favour.
  */
 export const custodyToday: string[] = [
+  'Custody today: the software holds no keys. Keys stay on the council’s hardware wallets. A change to that model will be written in this list before it takes effect.',
   'The website is live. The payment rails ship switched off, and a council switching one on does it deliberately, on its own node, with its own keys.',
   'No money has moved through OpenStrata yet. Every payment screen on this site is a preview running on sample data.',
   'The server that would handle live payments has not run on a public host yet. That is the last thing between this being a demo and a product, and it waits on the first council that wants it.'

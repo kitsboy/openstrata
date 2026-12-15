@@ -20,7 +20,8 @@
 	import { copy, locale, formatCurrency, formatDate } from '$lib/i18n';
 	import { auth } from '$lib/api/auth';
 	import { fetchLedgerBalance, fetchLedgerSeries } from '$lib/api/ledger';
-	import { fetchRailsStatus } from '$lib/api/rails';
+	import { DEMO_CAD_PER_BTC } from '$lib/api/rails';
+	import { cadRate, ensureCadRate } from '$lib/api/cad-rate';
 	import { onMount } from 'svelte';
 
 	const updatedAt = new Date().toISOString().slice(0, 10);
@@ -66,24 +67,26 @@
 	)?.annualCost ?? 9000;
 	const annualSavings = creditAnnualCost - hermesAnnualCost;
 
-	let btcCad = $state(135820);
+	let btcCad = $state(DEMO_CAD_PER_BTC);
 	let crfBalance = $state(treasuryHistory[treasuryHistory.length - 1].crf * 58);
 	// Live mode: a signed-in session can read the council's real numbers.
 	let live = $state(false);
 	let liveCrf = $state<number | null>(null);
-	let liveCadPerBtc = $state<number | null>(null);
+	let hostRate = $state<number | null>(null);
 
 	onMount(() => {
+		ensureCadRate();
+		const unsubRate = cadRate.subscribe((snap) => {
+			hostRate = snap.source === 'host' && snap.cadPerBtc > 0 ? snap.cadPerBtc : null;
+		});
 		const unsubscribe = auth.subscribe((session) => {
 			live = session.status === 'signed-in';
 			if (live) {
-				// Real CRF balance from the hash-chained ledger + the host's CAD/BTC
-				// rate from /rails/status. Best-effort: a failure keeps the demo numbers.
+				// Real CRF balance from the hash-chained ledger. The CAD/BTC rate
+				// comes from the shared store, so this page cannot disagree with
+				// the dashboard tiles. Best-effort: a failure keeps the demo numbers.
 				fetchLedgerBalance('crf')
 					.then((b) => (liveCrf = b.balanceBasis))
-					.catch(() => {});
-				fetchRailsStatus()
-					.then((s) => (liveCadPerBtc = s.cadPerBtc > 0 ? s.cadPerBtc : null))
 					.catch(() => {});
 				fetchLedgerSeries('operating', 6)
 					.then((points) =>
@@ -96,11 +99,13 @@
 					.catch(() => {});
 			} else {
 				liveCrf = null;
-				liveCadPerBtc = null;
 				liveSeries = null;
 			}
 		});
-		return unsubscribe;
+		return () => {
+			unsubRate();
+			unsubscribe();
+		};
 	});
 
 	$effect(() => {
@@ -151,11 +156,12 @@
 					</p>
 					<div class="mt-8 flex flex-wrap gap-3">
 						<span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-700">
-							<span class="h-2 w-2 rounded-full bg-success live-dot"></span>
+							<span class="h-2 w-2 rounded-full {live ? 'bg-success live-dot' : 'bg-slate-300'}"></span>
 							{#if live}{$copy.liveLabel} {$copy.liveDataBadge}{:else}{$copy.demo}{/if} {formatDate(updatedAt, $locale, { year: 'numeric', month: 'long', day: 'numeric' })}
 						</span>
 						<span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-1.5 text-xs font-semibold text-slate-600">
-							₿ {formatCurrency(liveCadPerBtc ?? btcCad, $locale, { maximumFractionDigits: 0 })}
+							{hostRate ? $copy.checkoutRateHost : $copy.checkoutRateSample}
+							· ₿ {formatCurrency(hostRate ?? btcCad, $locale, { maximumFractionDigits: 0 })}
 						</span>
 					</div>
 				</div>

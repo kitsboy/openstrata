@@ -1,3 +1,24 @@
+## Session — 2026-12-14 (one CAD/BTC figure, sample labels, custody today)
+
+**Done:**
+- Site v0.3.69. Checkout, DCA, the pitch walk, the sparkline, the rails panel and the rate badge read one store (`src/lib/api/cad-rate.ts`). Signed out they show the sample `96_500`. Signed in, one `/api/v1/rails/status` fetch fills them; a late answer from an older session is dropped; a failed or empty host rate is `unavailable` and is not badged live. Signing out restores the sample.
+- The sparkline draws a seeded path only for the sample, and the last point is the headline. A host rate has no invented chart.
+- Custody marketing copy (proof card, tour fact, custody intro, thanks) says what is true today. The custody "today" list leads with an English notice that a change to the key model is written there before it takes effect. Nine new catalog keys in all nine locales, machine drafts.
+- Sitemap `lastmod` is the commit date of each route source, not the build day.
+- Five UI changes shipped with it: sample/host/unavailable chips, rails that are off named on a live host, checkout locking the quoted rate, a proof card whose link wraps at 14/13/12px, and a pitch pill that is labelled Sample or Host with a green dot only when signed in.
+- Verified: **894 frontend tests across 94 files**, Svelte check 0/0, translation audit 2148 keys. Browser on the local dev server: proof cards at 1221px and 390px, tools rate tiles, checkout, DCA, pitch pill, and the custody link. Not a live host.
+
+**Decisions:**
+- `96_500` stays a sample, not a market quote. Do not treat it as a price.
+- Historical pay receipts keep the `$135,820` they locked at. That is a record.
+- The quote response still does not return `cadPerBtc`. A live receipt can show the client's locked rate beside sats the server computed at another rate. Do not invent the field on the client.
+- `custodyLimits` was not rewritten. The "told in advance" mechanism is the today list, in English.
+- Locale catalogs stay one long line. Splitting them was left for a later pass.
+- The pitch sample walk still moves after four seconds. It starts at the shared figure, is labelled Sample, and does not run over a signed-in session.
+
+**Git State:**
+- This entry travels in the v0.3.69 commit; use `git log -1` and `git log --oneline origin/main..HEAD` for the exact SHA. Backend API remains v0.3.28. Push to `main` is the Cloudflare Pages deploy.
+
 ## Session — 2026-10-30 (renewable sessions, signed-in devices, wider accessibility)
 
 **Done:**

@@ -437,12 +437,12 @@
 			<BylawCaseFile />
 			<MempoolBalances />
 			<DcaPlanner />
-			<RateSparkline />
 			<RailsReadiness />
 			<ChainViz />
 		</div>
 		<div class="grid gap-8 lg:grid-cols-2">
 			<RailsStatus />
+			<RateSparkline />
 			<SigningRoom />
 			<WalletPanel />
 			<LedgerExplorer />

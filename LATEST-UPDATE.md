@@ -1,3 +1,15 @@
+# OpenStrata — Last Updated 2026-12-14 by Grok
+
+Brief: v0.3.69 gives every rate tile one CAD/BTC figure, labels it Sample or Host, and says what custody is today. Human translation review, a live host, and field Core Web Vitals remain open.
+
+Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.
+
+> Checkout, DCA, the pitch walk, the sparkline, the rails panel and the rate badge read `src/lib/api/cad-rate.ts`. Signed out, the figure is the sample `96_500`. A failed host rate is unavailable, not live. The sparkline's path exists only for that sample and ends on the headline. The proof card, the tour, the custody intro and the thanks page drop "never" / "always". The custody today list says a change to where the keys sit is written there first.
+>
+> **Verified:** 894 frontend tests across 94 files, Svelte check 0/0, translation audit 2148 keys. Browser: proof cards at 1221px and 390px, tools rails and sparkline, checkout, DCA, the pitch pill, and the custody link. Not verified: a live host, human translation review, field Core Web Vitals. The quote API still does not echo the rate it used.
+
+---
+
 # OpenStrata — Last Updated 2026-10-30 by Buffy
 
 Brief: v0.3.68 lets a session renew itself past the access token's hour, gives the account a panel of its signed-in devices, and extends the accessibility suite to nine routes. Human translation review and field Core Web Vitals remain open.

@@ -2,6 +2,8 @@
 title: Changelog
 project: openstrata
 version_history:
+-  version: 0.3.69
+-  summary: "Every rate tile now reads one CAD-per-BTC figure. Signed out, that figure is the sample 96500, and the sparkline draws a seeded path that ends on it. Signed in, one fetch fills the tiles, a late answer from an older session is dropped, and a failed or empty host rate is marked unavailable instead of badged live. Checkout locks the figure it quoted with. Custody copy says what is true today: the software holds no keys, and a change is written in the custody list before it takes effect. Sitemap lastmod is the commit date of each route's source. Not verified: human translation review, a live host, and field Core Web Vitals. The sample figure is not a market quote."
 -  version: 0.3.68
 -  summary: "The site renews its own session instead of ending it after an hour. The refresh token is stored beside the access token, rotated on every exchange, renewed a minute before expiry, and exchanged once for a dashboard load whose eight requests all answer 401 together, with a single retry for a tab that slept through its timer. A new Signed-in devices panel on /tools lists every session on the account with the current one marked and ends the rest while keeping this device signed in — the shared-laptop case that had an API and no control. The browser accessibility suite now covers /calendar, /meetings, /tax and /documents as well, nine routes in all, and found two real contrast failures rather than hypothetical ones: the letterhead on all five meeting sheets printed at 2.68:1 at 18.67px, and the tax desk's Done and Open markers sat below 4.5:1 on the panel surface. Both are fixed at the cause. Not verified: human translation review, a live bank or API, and any field Core Web Vitals baseline."
 -  version: 0.3.66
@@ -174,6 +176,32 @@ owner: Nova (Product Management & Documentation)
 ---
 
 # Changelog
+
+## [0.3.69] — 2026-12-14
+
+### Added
+- One CAD-per-BTC store (`src/lib/api/cad-rate.ts`). Checkout, the DCA planner, the pitch walk, the sparkline, the rails panel and the rate badge read it. A signed-in session fetches `/api/v1/rails/status` once; a response from an older session is ignored; signing out restores the sample.
+- A seeded sample path whose last point is the headline rate. It is drawn only while the source is the sample.
+- Nine catalog keys in all nine locales for the sample, host and unavailable states, including the rails that are off on a connected host.
+- One English line at the top of the custody "today" list: keys stay on council hardware wallets, and a change to that model is written in the list before it takes effect.
+
+### Changed
+- The home proof card, the tour's first fact, the custody introduction and the thanks page say what is true today instead of "never" or "always". The proof card's link wraps, and its title and body are large enough to read.
+- Checkout shows Sample or Host beside the rate and keeps the figure it used when the quote was made.
+- The pitch pill is labelled Sample or Host. The green live dot appears only for a signed-in session, and the sample walk does not run over a host rate. On `/tools` the sparkline sits beside the rails panel.
+- `static/sitemap.xml` lastmod is the git commit date of each route's source file, not the day the sitemap was generated.
+
+### Fixed
+- A host with every rail enabled no longer prints the sample-flags note. A DCA plan that has not been edited follows an unavailable host back to the sample figure.
+
+### Verified
+- Frontend 894 tests across 94 files (7 new for the shared rate), Svelte check 0 errors / 0 warnings, translation audit of 2148 English keys. In the browser, the proof cards at 1221px and 390px keep their links inside the card, the custody link opens /custody, and the tools rails panel, sparkline, checkout, DCA planner and pitch pill all show the sample $96,500. Not a live host.
+
+### Known issues
+- The quote response does not echo the CAD-per-BTC figure the server used, so a live receipt can show the client's locked rate beside sats computed at a different server rate.
+- Historical pay receipts keep the rate they locked at ($135,820). That figure is a record, not the live tile.
+- The pitch sample walk still drifts from 96,500 after a few seconds. It is labelled Sample.
+- The sample 96,500 is not a market quote. Human translation review, a live host, and field Core Web Vitals remain unverified.
 
 ## [0.3.68] — 2026-10-30
 

@@ -14,6 +14,51 @@ export type ChangelogRelease = {
 /** Releases with full notes, newest first. */
 export const changelogReleases: ChangelogRelease[] = [
   {
+    "version": "0.3.69",
+    "date": "2026-12-14",
+    "groups": [
+      {
+        "label": "Added",
+        "items": [
+          "One CAD-per-BTC store (src/lib/api/cad-rate.ts). Checkout, the DCA planner, the pitch walk, the sparkline, the rails panel and the rate badge read it. A signed-in session fetches /api/v1/rails/status once; a response from an older session is ignored; signing out restores the sample.",
+          "A seeded sample path whose last point is the headline rate. It is drawn only while the source is the sample.",
+          "Nine catalog keys in all nine locales for the sample, host and unavailable states, including the rails that are off on a connected host.",
+          "One English line at the top of the custody \"today\" list: keys stay on council hardware wallets, and a change to that model is written in the list before it takes effect."
+        ]
+      },
+      {
+        "label": "Changed",
+        "items": [
+          "The home proof card, the tour's first fact, the custody introduction and the thanks page say what is true today instead of \"never\" or \"always\". The proof card's link wraps, and its title and body are large enough to read.",
+          "Checkout shows Sample or Host beside the rate and keeps the figure it used when the quote was made.",
+          "The pitch pill is labelled Sample or Host. The green live dot appears only for a signed-in session, and the sample walk does not run over a host rate. On /tools the sparkline sits beside the rails panel.",
+          "static/sitemap.xml lastmod is the git commit date of each route's source file, not the day the sitemap was generated."
+        ]
+      },
+      {
+        "label": "Fixed",
+        "items": [
+          "A host with every rail enabled no longer prints the sample-flags note. A DCA plan that has not been edited follows an unavailable host back to the sample figure."
+        ]
+      },
+      {
+        "label": "Verified",
+        "items": [
+          "Frontend 894 tests across 94 files (7 new for the shared rate), Svelte check 0 errors / 0 warnings, translation audit of 2148 English keys. In the browser, the proof cards at 1221px and 390px keep their links inside the card, the custody link opens /custody, and the tools rails panel, sparkline, checkout, DCA planner and pitch pill all show the sample $96,500. Not a live host."
+        ]
+      },
+      {
+        "label": "Known issues",
+        "items": [
+          "The quote response does not echo the CAD-per-BTC figure the server used, so a live receipt can show the client's locked rate beside sats computed at a different server rate.",
+          "Historical pay receipts keep the rate they locked at ($135,820). That figure is a record, not the live tile.",
+          "The pitch sample walk still drifts from 96,500 after a few seconds. It is labelled Sample.",
+          "The sample 96,500 is not a market quote. Human translation review, a live host, and field Core Web Vitals remain unverified."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.3.68",
     "date": "2026-10-30",
     "groups": [

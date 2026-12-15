@@ -6,6 +6,8 @@
   import { onMount } from 'svelte';
   import { copy, formatCurrency, locale } from '$lib/i18n';
   import { auth } from '$lib/api/auth';
+  import { DEMO_CAD_PER_BTC } from '$lib/api/rails';
+  import { cadRate, ensureCadRate } from '$lib/api/cad-rate';
   import { apiFetch } from '$lib/api/client';
   import { getToken } from '$lib/api/token';
   import Icon from './Icon.svelte';
@@ -22,13 +24,27 @@
   let periods = $state(12);
   let allocationPerPeriodBasis = $state(50_000); // $500/period
   let annualBudgetBasis = $state(420_000); // $4,200/yr operating
-  let cadPerBtc = $state(100_000);
+  let cadPerBtc = $state(DEMO_CAD_PER_BTC);
+  let rateEdited = $state(false);
+  let rateSource = $state<'sample' | 'loading' | 'host' | 'unavailable'>('sample');
   let plan = $state<{ totalCadBasis: number; disclosurePct: number; perPeriodSats: number } | null>(null);
   let live = $state(false);
 
   onMount(() => {
+    ensureCadRate();
     const unsubscribe = auth.subscribe((s) => (live = s.status === 'signed-in'));
-    return unsubscribe;
+    const unsubRate = cadRate.subscribe((snap) => {
+      rateSource = snap.source;
+      // Loading keeps the number already on screen. Unavailable puts the sample
+      // figure back, unless the treasurer has typed their own.
+      if (!rateEdited && snap.cadPerBtc > 0 && snap.source !== 'loading') {
+        cadPerBtc = snap.cadPerBtc;
+      }
+    });
+    return () => {
+      unsubscribe();
+      unsubRate();
+    };
   });
 
   /** Mirror of backend/src/ziggy/dca.ts planDca for the demo/offline path. */
@@ -103,7 +119,10 @@
     </label>
     <label class="block">
       <span class="text-[10px] font-bold text-slate-400 uppercase">CAD/BTC (quote)</span>
-      <input type="number" min="0" bind:value={cadPerBtc} class="mt-1 w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold text-slate-800" />
+      <input type="number" min="0" bind:value={cadPerBtc} oninput={() => (rateEdited = true)} class="mt-1 w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold text-slate-800" />
+      <span class="mt-1 block text-[11px] font-medium normal-case leading-relaxed tracking-normal text-slate-500">
+        {rateEdited || rateSource === 'host' ? $copy.dcaRateHintHost : rateSource === 'unavailable' ? $copy.rateUnavailable : $copy.dcaRateHintSample}
+      </span>
     </label>
   </div>
 

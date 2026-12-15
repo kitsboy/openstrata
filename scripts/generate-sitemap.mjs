@@ -8,6 +8,7 @@
  * asking a crawler to index a page that tells it not to is a contradiction
  * Search Console reports as a sitemap error.
  */
+import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -59,11 +60,49 @@ for (const floor of [1, 2, 3, 4]) {
   }
 }
 
+/** Route → source file whose commit date is <lastmod>. */
+function sourceFor(route) {
+  if (route === '/') return 'src/routes/+page.svelte';
+  if (route === '/rss.xml') return 'src/routes/rss.xml/+server.ts';
+  if (route === '/rss') return 'src/routes/rss/+page.svelte';
+  if (/^\/units\/\d+$/.test(route)) return 'src/routes/units/[lot]/+page.svelte';
+  return `src/routes${route}/+page.svelte`;
+}
+
+const commitDateBySource = new Map();
+
+/** Commit date (YYYY-MM-DD) of the route source, or TODAY if git has none. */
+function lastmodFor(route) {
+  const source = sourceFor(route);
+  const cached = commitDateBySource.get(source);
+  if (cached !== undefined) return cached;
+
+  let date = TODAY;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', source], {
+      cwd: root,
+      encoding: 'utf8',
+      // stderr stays on the parent so a real git failure is visible; missing history must not fail the build.
+      stdio: ['ignore', 'pipe', 'inherit']
+    });
+    const trimmed = String(out).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) date = trimmed;
+  } catch (err) {
+    const stderr = err && err.stderr ? String(err.stderr).trim() : '';
+    console.error(
+      `sitemap: git log failed for ${source}; using ${TODAY}${stderr ? ` (${stderr})` : ''}`
+    );
+  }
+
+  commitDateBySource.set(source, date);
+  return date;
+}
+
 const urls = routes
   .map(
     (route) => `  <url>
     <loc>${SITE}${route}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${lastmodFor(route)}</lastmod>
     <changefreq>weekly</changefreq>
   </url>`
   )

@@ -1,34 +1,20 @@
 <script lang="ts">
-  /** Honest live-rate chrome (#20): compact CAD/BTC pill with "as of" time.
-   *  Reads /rails/status once when mounted; stays quiet in demo mode. */
+  /** Compact host-rate pill. Stays off the page in sample mode, so a demo
+   *  figure is not dressed up as a quote. */
   import { onMount } from 'svelte';
-  import { get } from 'svelte/store';
   import { copy, formatCurrency, locale } from '$lib/i18n';
-  import { auth } from '$lib/api/auth';
-  import { fetchRailsStatus, type RailsStatus } from '$lib/api/rails';
+  import { cadRate, ensureCadRate } from '$lib/api/cad-rate';
   import Icon from './Icon.svelte';
 
-  let rate = $state<number | null>(null);
-  let asOf = $state<Date | null>(null);
+  onMount(() => ensureCadRate());
 
-  onMount(() => {
-    const unsubscribe = auth.subscribe((session) => {
-      if (session.status !== 'signed-in') return;
-      fetchRailsStatus()
-        .then((s: RailsStatus) => { rate = s.cadPerBtc; asOf = new Date(); })
-        .catch(() => {});
-    });
-    return unsubscribe;
-  });
-
+  const snapshot = $derived($cadRate);
 </script>
 
-{#if rate !== null}
-  <span class="inline-flex items-center gap-1.5 rounded-full border border-bitcoin/25 bg-bitcoin/10 px-3 py-1.5 text-xs font-bold text-bitcoin" title="{$copy.rateUpdated} {asOf?.toLocaleString($locale)}">
+{#if snapshot.source === 'host' && snapshot.asOf}
+  <span class="inline-flex items-center gap-1.5 rounded-full border border-bitcoin/25 bg-bitcoin/10 px-3 py-1.5 text-xs font-bold text-bitcoin" title="{$copy.rateUpdated} {snapshot.asOf.toLocaleString($locale)}">
     <Icon name="bitcoin" class="h-3 w-3" />
-    {formatCurrency(rate, $locale, { maximumFractionDigits: 0 })}
-    {#if asOf}
-      <span class="font-semibold text-bitcoin/70">· {$copy.railsAsOf} {asOf.toLocaleTimeString($locale, { hour: '2-digit', minute: '2-digit' })}</span>
-    {/if}
+    {formatCurrency(snapshot.cadPerBtc, $locale, { maximumFractionDigits: 0 })}
+    <span class="font-semibold text-bitcoin/70">· {$copy.railsAsOf} {snapshot.asOf.toLocaleTimeString($locale, { hour: '2-digit', minute: '2-digit' })}</span>
   </span>
 {/if}

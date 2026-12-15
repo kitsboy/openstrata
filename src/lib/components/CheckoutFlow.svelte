@@ -6,6 +6,8 @@
   import { get } from 'svelte/store';
   import { copy, formatCurrency, locale } from '$lib/i18n';
   import { auth } from '$lib/api/auth';
+  import { cadRate, ensureCadRate } from '$lib/api/cad-rate';
+  import { DEMO_CAD_PER_BTC } from '$lib/api/rails';
   import { fetchUnits, type ApiUnit } from '$lib/api/units';
   import { quotePayment, confirmPayment, type PaymentQuote, type Rail } from '$lib/api/payments';
   import Icon from './Icon.svelte';
@@ -21,7 +23,9 @@
   let error = $state('');
   let confirmed = $state<{ seq: number; referenceCode: string } | null>(null);
   let copied = $state(false);
-  let cadPerBtc = $state<number>(50000);
+  /** Rate locked when the quote was made. Null until then, so the form shows the shared tile. */
+  let quotedRate = $state<number | null>(null);
+  let quotedHost = $state(false);
 
   const RAILS = [
     { id: 'fiat', label: 'Fiat (CAD)', icon: 'coins' },
@@ -30,6 +34,7 @@
   ] as const;
 
   onMount(() => {
+    ensureCadRate();
     const unsubscribe = auth.subscribe((session) => {
       if (session.status === 'signed-in') {
         fetchUnits().then((u) => {
@@ -70,9 +75,15 @@
   const demoLabel = $derived(`OST demo U${unitRef.replace(/^(unit|u)[-_]?/i, '') || 'x'} demo`);
   const receiveLabel = $derived(quote?.receiveLabel ?? demoLabel);
 
+  const shownRate = $derived(quotedRate ?? ($cadRate.cadPerBtc > 0 ? $cadRate.cadPerBtc : DEMO_CAD_PER_BTC));
+  const rateIsHost = $derived(quotedRate !== null ? quotedHost : $cadRate.source === 'host');
+
   async function requestQuote() {
     error = '';
     busy = true;
+    const snap = get(cadRate);
+    quotedRate = snap.cadPerBtc > 0 ? snap.cadPerBtc : DEMO_CAD_PER_BTC;
+    quotedHost = snap.source === 'host';
     try {
       const res = await quotePayment({
         rail, refId: `fees-${Date.now()}`, unitRef, amountBasis,
@@ -89,7 +100,7 @@
         invoice: rail === 'lightning'
           ? `lnurl1dp68gurn8ghj7urp0yh8getnw3hx2un9ve5k7mn9wf5k2um0vd5k2mn0wd5k2mm`
           : rail === 'onchain' ? recipient : undefined,
-        amountSat: Math.round((amountBasis / cadPerBtc) * 100_000_000),
+        amountSat: Math.round((amountBasis / (quotedRate ?? DEMO_CAD_PER_BTC)) * 100_000_000),
         receiveLabel: demoLabel,
         status: 'demo',
         expiresAt: new Date(Date.now() + 15 * 60_000).toISOString()
@@ -115,6 +126,8 @@
     quote = null;
     confirmed = null;
     copied = false;
+    quotedRate = null;
+    quotedHost = false;
   }
 
   async function copyInvoice() {
@@ -128,7 +141,7 @@
     }
   }
 
-  const sats = $derived(quote?.amountSat ?? Math.round((amountBasis / cadPerBtc) * 100_000_000));
+  const sats = $derived(quote?.amountSat ?? Math.round((amountBasis / shownRate) * 100_000_000));
 </script>
 
 <section class="glass-card rounded-2xl p-6">
@@ -139,6 +152,10 @@
         {#if liveUnits}<span class="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success uppercase">{$copy.liveLabel}</span>{/if}
       </h3>
       <p class="mt-1 text-sm text-slate-500">{$copy.checkoutHint}</p>
+      <p class="mt-2 text-xs font-semibold text-slate-500">
+        {rateIsHost ? $copy.checkoutRateHost : $copy.checkoutRateSample}
+        · {formatCurrency(shownRate, $locale, { maximumFractionDigits: 0 })}
+      </p>
     </div>
   </div>
 
@@ -151,7 +168,7 @@
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptTxid}</dt><dd class="truncate font-mono text-xs font-semibold text-slate-700">{$copy.unitLabel} {unitRef}</dd></div>
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.checkoutAmount}</dt><dd class="font-bold text-slate-800">{formatCurrency(amountBasis / 100, $locale)}</dd></div>
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptSats}</dt><dd class="font-bold text-bitcoin">{sats.toLocaleString()} sats</dd></div>
-        <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptRate}</dt><dd class="font-semibold text-slate-700">{formatCurrency(cadPerBtc, $locale, { maximumFractionDigits: 0 })}</dd></div>
+        <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptRate}</dt><dd class="font-semibold text-slate-700">{formatCurrency(shownRate, $locale, { maximumFractionDigits: 0 })} <span class="text-[10px] font-bold uppercase text-slate-400">{rateIsHost ? $copy.checkoutRateHost : $copy.checkoutRateSample}</span></dd></div>
       </dl>
       <div class="mt-3 flex flex-wrap items-center gap-2">
         <code class="rounded-lg bg-surface-2 px-2 py-1 text-xs text-bc-blue">{confirmed.referenceCode}</code>

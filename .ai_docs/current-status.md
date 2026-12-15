@@ -1,9 +1,18 @@
 # Current Status — OpenStrata
 
-**Site/product version:** v0.3.68
+**Site/product version:** v0.3.69
 **Backend API version:** v0.3.28
-**Last Updated:** 2026-10-30
+**Last Updated:** 2026-12-14
 **Domain:** openstrata.giveabit.io
+
+## Recent milestone — one CAD/BTC figure, labelled as sample or host (site, `0.3.69`)
+
+- **One rate store.** Checkout, the DCA planner, the pitch walk, the sparkline, the rails panel and the rate badge read `src/lib/api/cad-rate.ts`. Signed out, the figure is the sample `96_500`. Signed in, one fetch of `/api/v1/rails/status` fills them. A late answer from an older session is dropped. A failed or empty host rate is `unavailable`, with the sample number, and is never badged live. Signing out restores the sample.
+- **The sparkline does not invent a live history.** The path is drawn only for the sample, it is seeded so a reload matches, and its last point is the headline. A host rate shows the number and the time it arrived.
+- **Custody copy matches today.** The home proof card, the tour's first fact, the custody introduction and the thanks page no longer say the software never holds money. The custody "today" list leads with an English notice: keys stay on council hardware wallets, and a change is written in that list before it takes effect. `custodyLimits` was left as the architectural list it already was.
+- **Sitemap lastmod** is the git commit date of each route's source file. `/search` stays out.
+- **Five UI changes in the same release.** Sample / host / unavailable chips; the rails panel names rails that are off and does not call a live host a sample; checkout locks the rate it quoted; the proof card wraps its link and uses 14px / 13px / 12px type; the pitch pill is labelled and its green dot is only for a signed-in session. On `/tools` the sparkline sits beside the rails panel.
+- Verified: **894 frontend tests across 94 files**, Svelte check 0/0, translation audit **2148** English keys. Browser: proof cards at 1221px and 390px (links inside the card, custody link opens `/custody`), tools rails and sparkline both `$96,500` and labelled Sample, checkout and DCA on that figure, pitch pill `Sample rate · ₿ $96,500`. Not verified: human translation review, a live host, field Core Web Vitals. The quote API still does not echo the rate it used for sats.
 
 ## Recent milestone — a session that outlives its access token, and the devices it runs on (site, `0.3.68`)
 

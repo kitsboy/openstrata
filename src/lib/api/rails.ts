@@ -18,10 +18,9 @@ export interface RailsStatus {
 }
 
 /**
- * The single CAD-per-BTC figure used by every rate tile when no host is
- * connected (demo mode). One named source so two "live" tiles on the same
- * screen cannot contradict each other — a connected host overrides this with
- * the value from /api/v1/rails/status.
+ * Sample CAD-per-BTC figure used when no host is connected.
+ * Tiles read it through `cad-rate.ts`, which also applies the host rate from
+ * /api/v1/rails/status. This is a sample, not a market quote.
  */
 export const DEMO_CAD_PER_BTC = 96_500;
 
