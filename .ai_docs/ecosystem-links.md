@@ -1,5 +1,9 @@
 # Ecosystem Links — OpenStrata
 
+**Last Updated:** 2026-12-14
+
+Signed-out rate tiles read `https://mempool.space/api/v1/prices` (field `CAD`) and label it Market. No API key. A failure stays on the sample 96,500. The OpenStrata API itself is still Tailscale-only and was not listening on THOR ports 8080, 3000, or 8787 when checked on this date. Rails below stay prepared and not connected on a public host.
+
 **Last Updated:** 2026-08-25
 
 ## Connections to Other Projects

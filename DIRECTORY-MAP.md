@@ -50,13 +50,13 @@
 | src/lib/strata-tool.ts | 30+ tool modules, domains, stats | Product |
 | src/lib/marketing.ts | Savings math, BCFSA positioning | Marketing |
 | src/lib/data.ts | Mock units, treasury, RSS, API endpoints | Data |
-| src/lib/nav.ts | Navigation items (drives the top nav, footer product list, breadcrumbs AND the Cmd-K search index) | UI |
+| src/lib/nav.ts | Header, breadcrumbs, and search. The marketing footer product column is seven catalog links in `src/routes/+layout.svelte`. Do not edit `navItems` to restyle that column | UI |
 | src/lib/icons.ts | SVG icon set | UI |
 | src/lib/journey.ts | Pure state for the public "start here" journey strip (localStorage-only) + `journey.test.ts` | UI |
 | src/lib/setup.ts | Pure state for the dashboard setup checklist (localStorage-only) + `setup.test.ts` | UI |
 | src/lib/brand-assets.test.ts | Guards the mark: the inline `BrandMark.svelte` must match `static/icon.svg` path-for-path, the favicon must stay a square simplified rendition, no shipping source may reference the retired `logo.png`, `og.png` must be 1200×630, the manifest must point at rasters, `app.html` must declare the browser-facing icons | Brand |
 | src/lib/changelog.generated.ts | **Generated** from `CHANGELOG.md` by `scripts/generate-changelog.mjs` — do not edit by hand. `changelog.test.ts` fails if it drifts | Docs |
-| src/lib/nav.ts | **The one authoring home for navigation.** Two inline destinations (Dashboard, Strata Tool) + three grouped menus (Building, Library, Company). Building holds Units, Accounting, Pay, Tax and CRA, Calendar, and Meetings. `navItems` (footer + breadcrumbs) is *derived* from it, so the bar and the flat list cannot disagree. `navParentFor()` resolves a pathname to its deepest nav item, on a segment boundary — the fix for `/documents` being labelled `Docs` | UI |
+| src/lib/nav.ts | **The one authoring home for the header.** Two inline destinations (Dashboard, Strata Tool) + three grouped menus (Building, Library, Company). `navItems` feeds breadcrumbs, search, and the marketing footer's resource and extra links. The product column is seven catalog links in `+layout.svelte` and is allowed to use different labels. `navParentFor()` resolves a pathname on a segment boundary | UI |
 | src/lib/tasks.ts | Pure aggregation behind the dashboard's **one** ordered list: deadlines + setup steps → overdue / urgent / soon / routine / setup, with `taskCounts` and the demo rows. 16 tests in `tasks.test.ts` | UI |
 | src/lib/pay-sheet.ts | The `/pay` sheet's rules: the three large rails (PAD and cheque are deliberately not among them), the 15-minute rate lock and its `mm:ss` clock, and which rail a `?rail=` link may select — a link to `pad` falls back to the first choice rather than rendering nothing. 13 tests in `pay-sheet.test.ts` | UI |
 | src/lib/start.ts | The first-visit question: `parseStartChoice`, `shouldShowStart`, the storage key and the `start-pending` class shared with the inline script in `app.html` and the two rules in `app.css`. 7 tests, including that the three-file contract still agrees | UI |
@@ -106,7 +106,7 @@
 
 ### Code — Routes
 
-`/custody` states where community money sits at each step, what the software cannot do, what a council can check, and what is not live yet. Chrome comes from the i18n catalog (12 keys × 9 locales); the body prose is English in `src/lib/custody.ts`. It is deliberately **not** in the header nav — the bar stays short — and is reached from the home page's 0% custody proof card, the site footer, and site search.
+`/custody` states where community money sits at each step, what the software cannot do, what a council can check, and what is not live yet. The body is English in `src/lib/custody.ts`. A change to where the keys sit is written in that list before it takes effect. It is deliberately **not** in the header nav, and is reached from the home proof card, the home footer, and site search.
 
 `/documents` is the print-ready document set (notice, minutes, Form B, Form F) — see `src/routes/documents/+page.svelte`. It is also the print target for the dashboard's notice builder (`?doc=notice&print=1…`).
 
@@ -201,12 +201,10 @@ version marker first. See `docs/DEPLOYMENT.md`.
 
 ## Cross-Platform Workflow
 
-- **Hermes Desktop (M4):** Primary orchestration, doc updates, code review
-- **Grok terminal (M3):** SvelteKit builds, git operations, heavy lifting
-- **Telegram (M3/M4/Pixel 10 Pro):** Status updates, alerts, quick queries
-- File edits on M3 via SSH from Hermes Desktop, or directly by Grok on M3
+- **Kimi, Hermes, and Obsidian:** THOR VPS. M3 does not edit `~/MASTER-BRAIN/` or the vault.
+- **Grok on M3:** SvelteKit builds, git operations, and the handoff files in this repo.
 - Always pull before push. No force-push without Cam approval.
 
 ---
 
-*Give A Bit — Bitcoin sovereignty first. Latest revision 2026-09-18 by Buffy (M3) at **v0.3.21**. Originally assembled July 2026 by Hermes (M4).*
+*Give A Bit — Bitcoin sovereignty first. Latest revision 2026-12-14 by Grok (M3) at site **v0.3.72**. Originally assembled July 2026. The 2026-09-18 pass was v0.3.21.*

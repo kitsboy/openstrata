@@ -3,9 +3,9 @@
 **Status:** Master implementation backlog  
 **Scope:** BC launch, Canada expansion, North America readiness  
 **Owner:** OpenStrata engineering and product team  
-**Last reviewed:** 2026-08-25
+**Last reviewed:** 2026-12-14
 
-**Live product, 2026-09-30.** The readable workspace is Evergreen House (LMS 2847) on `/units`, `/accounting`, `/pay`, `/tax`, `/calendar`, and `/meetings`. Payment strings are not payable. Tax copy is a sample, not a filing. The checklist below is the production-jurisdiction backlog and is unchanged by that demo. The current interface queue, and the rule that the UI keeps being refined as the product grows, is in [ROADMAP.md](ROADMAP.md). Four upgrades are offered and not started. Do not start them until Cam picks one or two.
+**Live product, 2026-12-14.** The public site is v0.3.72. The readable workspace is still Evergreen House (LMS 2847) on `/units`, `/accounting`, `/pay`, `/tax`, `/calendar`, and `/meetings`. Payment strings are not payable. Tax copy is a sample, not a filing. The checklist below is the production-jurisdiction backlog and is unchanged by the demo. The unpicked sheet queue is in [ROADMAP.md](ROADMAP.md): four items from 2026-10-30. Three polish offers from 2026-12-14 are in `docs/KIMI-HANDOFF.md`. Do not start either list until Cam picks.
 
 ## Product boundary
 

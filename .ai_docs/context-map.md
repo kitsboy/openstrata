@@ -1,5 +1,9 @@
 # Context Map — OpenStrata (Hermes Strata)
 
+Updated: 2026-12-14. Site v0.3.72. Backend API v0.3.28. Stack below is unchanged. Current behaviour is in `current-status.md`.
+
+Since the 2026-09-30 map: `src/lib/api/cad-rate.ts` is the one CAD/BTC store (sample, market, host, unavailable). `backend` migration `0010_payment_quote_rate.sql` stores a quote's rate. The marketing footer product column is assembled in `src/routes/+layout.svelte`, not by editing `src/lib/nav.ts`. The public API is still not listening: on 2026-12-14 THOR was online and ports 8080, 3000, and 8787 refused.
+
 Updated: 2026-09-30
 
 ## Stack

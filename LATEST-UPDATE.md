@@ -1,5 +1,17 @@
 # OpenStrata — Last Updated 2026-12-14 by Grok
 
+Brief: Goodbye for the whole chat. Site v0.3.69 through v0.3.72 are on main and on https://openstrata.giveabit.io. The public API host stays closed. Three polish offers and the October sheet queue are written down and not started.
+
+Commit: this commit (see `git log -1`). Backend API remains v0.3.28. Read `SESSION-SUMMARY-2026-12-14.md` and `docs/KIMI-HANDOFF.md` from the top.
+
+> v0.3.69 shared one CAD/BTC figure and labelled it Sample or Host. v0.3.70 added a dated Market spot, a still pitch walk, a scrolling pay dock, and a stored quote rate. v0.3.71 put the pay dock and checkout rails in the catalog and tightened both footers. v0.3.72 set the do-not-send line under the dock in sentence case and balanced the marketing footer. Ego Lite was upgraded.
+>
+> **Still open:** translate Docs, About, Pitch, and Roadmap in the marketing footer; fold the leftover footer links into two columns; put Pay this lot on the warning line at phone width. The four 2026-10-30 sheets on `/roadmap` are still unpicked. Native-speaker review, BC legal review, and field Core Web Vitals were not done. THOR was online on 2026-12-14 and ports 8080, 3000, and 8787 refused.
+
+---
+
+# OpenStrata — Last Updated 2026-12-14 by Grok
+
 Brief: v0.3.72 puts the do-not-send line under the pay dock in sentence case and balances the marketing footer. Ego Lite was upgraded. The public API host remains closed.
 
 Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.

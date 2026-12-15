@@ -1,5 +1,7 @@
 # OpenStrata — Standard Operating Procedure
 
+Updated: 2026-12-14. Commands below are unchanged. The live site is v0.3.72. `git push origin main` deploys the Cloudflare Pages site and does not deploy `backend/`. The pre-push hook runs the local Postgres migration gate.
+
 Updated: 2026-10-27
 
 ## Quick Commands (frontend, from repo root)

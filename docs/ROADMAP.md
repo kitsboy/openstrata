@@ -73,6 +73,19 @@ After every push that changes what a person sees:
 
 Do not start a queued item before it is picked. Do not treat the queue as finished.
 
+### Current as of 2026-12-14 — site v0.3.72
+
+Shipped outside this sheet queue, and already on https://openstrata.giveabit.io:
+
+- v0.3.69 — one CAD/BTC figure, labelled Sample or Host, and custody copy that matches today.
+- v0.3.70 — a dated mempool.space CAD spot labelled Market, a pitch walk that stays still until Play, a pay dock that scrolls inside the page, and a quote that stores the rate it used.
+- v0.3.71 — pay-dock and checkout-rail names in the catalog (drafts), and both footers tightened. THOR was online. The API ports refused connections. No public API was opened.
+- v0.3.72 — the do-not-send line under the pay dock in sentence case, and a marketing footer whose columns end together.
+
+Three polish offers from the same day are not started and are not on the public `/roadmap` page. They live in `docs/KIMI-HANDOFF.md`: translate Docs, About, Pitch, and Roadmap in the marketing footer; fold the leftover footer links into two short columns; put Pay this lot on the warning line at phone width.
+
+The four sheets below are still unpicked. The public page still lists them. Do not start them until Cam picks.
+
 ### Offered 2026-10-30 — refreshed after v0.3.63, not started
 
 1. **A bank deposit reconciliation with its timing differences** (`/accounting`). The operating account's cash is in the books and in the bank; nothing shows the cheques written but not cleared or the deposit in transit. Print both balances, every timing difference with its date, and the two sides tying at the end.

@@ -1,3 +1,36 @@
+## Latest Session Summary (from 2026-12-14 goodbye)
+
+**Chat Topic:** Four site releases, v0.3.69 through v0.3.72, so the demo’s rate, custody line, pay dock, and marketing footer match what the software does today.
+
+**Finished in this session:**
+
+- v0.3.69 (`141451c`). One CAD/BTC store. Sample, host, or unavailable. Custody copy matches today. Sparkline path is sample-only.
+- v0.3.70 (`825a395`). Signed-out tiles use a dated mempool.space CAD spot labelled Market. Sample `96_500` only when that feed fails, never badged live. Pitch walk stays still until Play. Pay dock scrolls inside the page. Quotes store `cadPerBtc` (migration `0010`). Sitemap lastmod follows the route file plus one level of direct data imports.
+- v0.3.71 (`f17e2fa`). Pay dock and checkout rails use the catalog in all nine locales (drafts). Both footers tightened: 13px links, 11px headings, 12px legal bar, max width 1120. Every previous link kept. THOR was online; ports 8080, 3000, and 8787 refused. The API was not started.
+- v0.3.72 (`0ca614c`). The do-not-send line sits under the dock at every width, in sentence case, outside the scrolling chips. Marketing footer product column is the seven home links from the catalog. Docs, About, Pitch, and Roadmap sit in Resources with the header’s English labels. The other nine destinations are one wrapping row (`footerMore`). `navItems` was not changed. Ego Lite was upgraded; the skill guide printed no further notice.
+- Production reported `openstrata-version` `0.3.72`. CI `49439059441` succeeded. Backend API remains v0.3.28.
+
+**Still to do:**
+
+- Three polish offers, not started: translate Docs / About / Pitch / Roadmap in the marketing footer; fold `footerMore` into two short columns under Resources without dropping a link; put “Pay this lot” on the warning line so a 390px screen does not have to scroll sideways to pay.
+- Four sheet offers from 2026-10-30, still unpicked, and still what `/roadmap` shows: bank-deposit timing differences, the month’s levy collections tied to the trust, a sale-closing turnover sheet, a reserve-fund study comparison.
+- Native-speaker review. BC legal and financial review. Field Core Web Vitals. No baseline exists. Do not invent LCP, INP, or CLS.
+- Public API host, only if Cam asks. Migration 0010 is not applied on a public host because there is no public host.
+- Leave locale files as one long line until a split is chosen. Leave historical receipts, including $135,820, on the rate they locked.
+
+**Next for Kimi:** Integrate this summary into MASTER-BRAIN, the Kanban, and the Obsidian vault on THOR. Educate Hermes. Use the giveabit-project-handoff skill. The full note is `SESSION-SUMMARY-2026-12-14.md`. Confirm what you integrated. Do not rebuild the site and do not open the API. The older session sections below are the record of each release; where they disagree with this summary, this summary wins.
+
+**Decisions:**
+
+- The warning stays under the strip even when the chip row has room. Putting it back only when it overflows would flicker.
+- Footer splits stay in `src/routes/+layout.svelte`. Do not edit `navItems` to shorten the product column.
+- Do not start Docker on THOR, open ufw, add a tunnel, or set production `PUBLIC_API_BASE_URL` from M3.
+- M3 does not edit `~/MASTER-BRAIN/` or Obsidian.
+
+**Git State:**
+
+- This entry travels in the docs commit; use `git log -1` and `git log --oneline origin/main..HEAD`. The code parent is `0ca614c0be486ebb486e80e5fc2ecbda3aa3a868` (site v0.3.72). Backend API remains v0.3.28. Push to `main` deploys the static site.
+
 ## Session — 2026-12-14 (warning under the dock, balanced footer)
 
 **Done:**

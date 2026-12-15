@@ -145,6 +145,8 @@ Postgres/pgvector + Ollama) runs on THOR behind Tailscale, which turns
 `/api/v1/treasury/psbt/broadcast` from a code-complete seam into a real txid, and
 lets `rosa index` give Rosa real vector search instead of the keyword fallback.
 
+**Read-only check, 2026-12-14, from M3:** THOR `vmi3446772` (100.77.139.2) was online on the tailnet. `curl` to `:8080/health`, MagicDNS `:8080/health`, `:3000/health`, and `:8787/health` failed immediately with connection refused. Nothing was started. Production `PUBLIC_API_BASE_URL` was not set. Migration `0010` is in the repo and has passed the local database gate. It is not applied on a public host. Do not start Docker, open ufw, or publish Postgres to make the next check pass. Option A in this document remains the recommended shape: a tailnet API so only tailnet browsers see live data. Option B, public HTTPS, is a deliberate later choice.
+
 **The nine questions, answered (all nine are resolved — see
 `docs/KIMI-HANDOFF.md` for the full reply):**
 

@@ -1,15 +1,19 @@
 # Hermes Strata — Workplan
 
-**Last updated:** 2026-09-30
-**Status:** Historical checklist. The live tracker is `docs/WORKPLAN.md`. Evergreen House shipped 2026-09-30. Next work is the UI queue in `docs/ROADMAP.md`.
+**Last updated:** 2026-12-14
+**Status:** Historical checklist. The live tracker is `docs/WORKPLAN.md`. The site is v0.3.72. Evergreen House shipped 2026-09-30.
 
 ---
 
-## Now — 2026-09-30
+## Now — 2026-12-14
 
-Do not treat the unchecked boxes below as the current plan. They were written before v0.3.28. The current instruction is:
+Do not treat the unchecked boxes below as the current plan. They were written before v0.3.28. The current instruction is in `docs/WORKPLAN.md` and `docs/KIMI-HANDOFF.md`.
 
-The interface keeps being refined as the product grows. Four UI upgrades are offered and not started (a renewal calendar for the next twelve months, a lien status sheet for lot 207, Form K reminder letters to the lots past the window, and a bank deposit reconciliation with its timing differences). Wait for a pick of one or two. Thirty picks have shipped — September close (v0.3.40), the next 30 days once (v0.3.41), the release trail (v0.3.43), the floor plan with the statement (v0.3.44), aged arrears with a lot's own sheet (v0.3.45), health over time (v0.3.46), the Form K register (v0.3.48), the reserve fund's five-year picture (v0.3.49), the year on one page with the AGM packet (v0.3.50), the receipt on `/pay` with workspace search (v0.3.51), the budget that prints with the year's deadlines (v0.3.52), the AGM package with filters that stay put and the budget's reasons beside the variance (v0.3.53), the arrears ladder on paper (v0.3.54), the cash statement with its chain (v0.3.55), the close reconciliation (v0.3.56), the levy statement, the budget in the reader's language and the register in the package (v0.3.57), the payables sheet, the trial balance, the proxy card and the fee schedule by lot (v0.3.58), the Form F certificate, the AGM notice and the fine register (v0.3.59), the vendor spend summary, the owner’s arrears letter and the reserve shares (v0.3.60), and the bylaw hearing notice, the payroll worksheet and the insurance summary (v0.3.61), the special-levy letter, the hearing minute extract and the insurance notice (v0.3.62) — and the queue was replaced each time. v0.3.47 was requested outside the queue. See `docs/ROADMAP.md` and the latest session in `docs/KIMI-HANDOFF.md`.
+The renewals calendar, the lien file, and the Form K reminder letters shipped in v0.3.63. They are not waiting. The four sheets still waiting are the bank deposit reconciliation, the levy collections tied to the trust, the sale-closing turnover sheet, and the reserve-fund study comparison. v0.3.69 through v0.3.72 shipped outside that queue. Three polish offers from 2026-12-14 are in the handoff and are not started.
+
+The paragraph that used to follow named already-shipped pages as if they were still offered. That list is retired. See `docs/ROADMAP.md` for what shipped, and the latest session in `docs/KIMI-HANDOFF.md`.
+
+Retired instruction, kept so the old sentence is not mistaken for the plan: Thirty picks have shipped — September close (v0.3.40), the next 30 days once (v0.3.41), the release trail (v0.3.43), the floor plan with the statement (v0.3.44), aged arrears with a lot's own sheet (v0.3.45), health over time (v0.3.46), the Form K register (v0.3.48), the reserve fund's five-year picture (v0.3.49), the year on one page with the AGM packet (v0.3.50), the receipt on `/pay` with workspace search (v0.3.51), the budget that prints with the year's deadlines (v0.3.52), the AGM package with filters that stay put and the budget's reasons beside the variance (v0.3.53), the arrears ladder on paper (v0.3.54), the cash statement with its chain (v0.3.55), the close reconciliation (v0.3.56), the levy statement, the budget in the reader's language and the register in the package (v0.3.57), the payables sheet, the trial balance, the proxy card and the fee schedule by lot (v0.3.58), the Form F certificate, the AGM notice and the fine register (v0.3.59), the vendor spend summary, the owner’s arrears letter and the reserve shares (v0.3.60), and the bylaw hearing notice, the payroll worksheet and the insurance summary (v0.3.61), the special-levy letter, the hearing minute extract and the insurance notice (v0.3.62) — and the queue was replaced each time. v0.3.47 was requested outside the queue. See `docs/ROADMAP.md` and the latest session in `docs/KIMI-HANDOFF.md`.
 
 ---
 

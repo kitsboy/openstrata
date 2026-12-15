@@ -2,8 +2,8 @@
 
 **What:** A SvelteKit-based strata property management and compliance platform.
 **Domain:** openstrata.giveabit.io
-**Version:** v0.3.37 site / v0.3.28 backend API (SvelteKit 2 + Svelte 5, backend in `backend/`)
-**Last Updated:** 2026-10-27
+**Version:** v0.3.72 site / v0.3.28 backend API (SvelteKit 2 + Svelte 5, backend in `backend/`)
+**Last Updated:** 2026-12-14
 
 ## One-Liner
 OpenStrata brings Bitcoin sovereignty to strata property management — with BCFSA compliance tools, interactive wizards, pitch decks, and a complete documentation suite for strata councils.
@@ -11,7 +11,7 @@ OpenStrata brings Bitcoin sovereignty to strata property management — with BCF
 ## Core Features
 - Evergreen House demo: 40 lots, 4 floors, three separate funds, and a CRA desk (sample data, not a filing)
 - Pay page where e-transfer, Bitcoin, and Lightning are always offered. Destinations are demo-only
-- UI refinement is standing work, not a finished phase. Four upgrades are offered and not started (floor plan, one-lot pay sheet, September close, one 30-day strip). After every UI push, offer exactly four and wait for a pick of one or two. See `docs/ROADMAP.md`
+- UI refinement is standing work. The floor plan, one-lot pay sheet, September close, and the 30-day strip have shipped. `/roadmap` still offers four unpicked sheets from 2026-10-30. Three polish offers from 2026-12-14 are in `docs/KIMI-HANDOFF.md`. Wait for a pick. See `docs/ROADMAP.md`
 - Compliance tools (BCFSA — BC Financial Services Authority)
 - Strata wizard for property setup and management
 - Bar/Line chart visualizations for financial data
@@ -30,9 +30,14 @@ Static SPA deployed to Cloudflare Pages
 - Phase 3 backend (`backend/`): immutable trust ledger, Rosa compliance RAG, Ziggy treasury, fee billing + late notices, bylaw enforcement, Form B/F, meetings, and sovereign payment rails (Bitcoin on-chain, Lightning/LNURL, Liquid, PayNym BIP-47, Nostr) with BIP-173 checksum validation, wired as `/api/v1/*` behind Fastify. Rails are prepared-but-not-connected (daemons provisioned later)
 - Revocable sessions (migration `0009`): tokens name a server-side session, so logout, a role change, or a reused refresh token ends a credential inside its lifetime
 - Append-only audit log (migration `0009`): every state-changing route records actor, action, outcome and target — including refusals — readable by a council admin at `GET /api/v1/audit/events`
+- Signed-out CAD spot (`src/lib/api/cad-rate.ts`): mempool.space public prices, labelled Market. The sample 96,500 is the fallback and is not badged live
+- Migration `0010_payment_quote_rate.sql` stores the CAD-per-BTC integer a quote used. It has passed the local database gate. It is not applied on a public host
 
 ## Quality gates
-- `npm run check` passes (0 errors, 0 warnings) as of the Evergreen House commit
+
+Counts below the first bullet are the 2026-10-27 record. Later runs are in `current-status.md`. The last full frontend run noted in the 2026-12-14 chat was 897 tests at v0.3.70. v0.3.71 and v0.3.72 ran focused suites (13, then 22) plus Svelte check 0/0. Re-run before treating any count as current.
+
+- `npm run check` passes (0 errors, 0 warnings) as of v0.3.72
 - `npm test` at the repo root: **312** frontend tests as of 2026-10-27. Counts move; run `npm run audit:i18n` rather than trusting an old key number
 - `npm run audit:i18n` and `npm run audit:contrast` are live gates in CI; the hard-coded copy list inside `audit:i18n` is warning-level and currently long (six routes have no i18n import at all — see `current-status.md`)
 - `npm run build` passes via Cloudflare Pages auto-deploy from main

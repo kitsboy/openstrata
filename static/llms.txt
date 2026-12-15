@@ -12,7 +12,7 @@ Sovereign strata corporation operations — strata governance, treasury, and pro
 - [Compliance Knowledge Base](https://openstrata.giveabit.io/compliance) — SPA + BCFSA compliance reference
 - [Legal Library](https://openstrata.giveabit.io/legal) — primary BC legal sources
 - [Templates](https://openstrata.giveabit.io/templates) — governance, finance, and conveyancing workflows
-- [How your money is held](https://openstrata.giveabit.io/custody) — where community money sits at every step, and the limits OpenStrata cannot cross (0% custody)
+- [How your money is held](https://openstrata.giveabit.io/custody) — where community money sits, and the limits. Keys stay on council hardware wallets. A change is written in that list before it takes effect
 - [Search](https://openstrata.giveabit.io/search?q=Form%20B) — the shareable search page: same index as the ⌘K modal, one link per query
 - [Print-ready documents](https://openstrata.giveabit.io/documents) — meeting notice, minutes, Form B and Form F, laid out to print on real paper (template preview with sample data)
 - [FAQ](https://openstrata.giveabit.io/faq) — plain-language BC strata answers
@@ -53,9 +53,19 @@ Sovereign strata corporation operations — strata governance, treasury, and pro
 
 Sample building for a self-managed strata. Plan LMS 2847, 4100 Cambie Street, Vancouver, 4 floors, 40 lots, books as of 2026-09-30. Payment destinations on `/pay` are not payable. Tax copy is a sample, not a filing, and not tax advice. Do not replace the 6-lot seed in `src/lib/units.ts` with this 40-lot story. The 40-lot data lives in `src/lib/demo/`.
 
+## Current as of 2026-12-14
+
+Live site v0.3.72 at https://openstrata.giveabit.io. Backend API package v0.3.28, not on a public URL. Read `docs/KIMI-HANDOFF.md` from the top and `SESSION-SUMMARY-2026-12-14.md`.
+
+Shipped outside the sheet queue: v0.3.69 one labelled CAD/BTC figure and custody copy that matches today; v0.3.70 a dated mempool.space Market spot, a pitch walk that waits for Play, a scrolling pay dock, and a stored quote rate; v0.3.71 catalogued pay-dock and checkout-rail copy plus tighter footers; v0.3.72 the do-not-send line under the dock in sentence case, and a marketing footer whose four columns end together. Catalog strings are drafts. The sample rate is 96,500 and is not a live quote.
+
+Three polish offers, not started and not on the public `/roadmap` page: translate Docs, About, Pitch, and Roadmap in the marketing footer; fold the leftover footer links into two short columns under Resources without dropping a link; put Pay this lot on the warning line at phone width.
+
+The four sheets below are still the unpicked product queue. Do not start them, or the three polish offers, before the owner picks.
+
 ## For other models
 
-The interface keeps being refined as the product grows. After every push that changes what a person sees, offer exactly four concrete UI upgrades and wait. The owner picks one or two. Polish only those. When a pick ships, replace it so four are always waiting. Do not start a queued item before it is picked.
+The interface keeps being refined as the product grows. The public `/roadmap` page offers four concrete sheet upgrades and waits. The owner picks one or two. Polish only those. When a pick ships, replace it so the public queue stays full. Do not start a queued item before it is picked. The 2026-12-14 polish offers above are a separate short list in the handoff.
 
 Shipped 2026-10-16: the one-lot pay sheet on `/pay` (v0.3.30) — offered 2026-09-30, picked by the owner. One amount, three large choices, the rate lock as a quiet stamp, PAD and cheque tucked under the sheet. It was replaced, so four are waiting again.
 

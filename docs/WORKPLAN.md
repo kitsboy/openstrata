@@ -1,11 +1,19 @@
 # Hermes Strata — Workplan
 
-**Last updated:** 2026-10-30
-**Status:** Phase 1 complete. Phase 2 complete. Phase 3 code is in tree; host deploy still pending. Evergreen House workspace shipped 2026-09-30.
+**Last updated:** 2026-12-14
+**Status:** Phase 1 complete. Phase 2 complete. Phase 3 code is in tree. The public site is v0.3.72. The API package is v0.3.28 and is not on a public host. Evergreen House workspace shipped 2026-09-30.
 
 ---
 
-## Now — 2026-09-30
+## Now — 2026-12-14
+
+Site v0.3.72 is on https://openstrata.giveabit.io. Read `docs/KIMI-HANDOFF.md` from the top and `SESSION-SUMMARY-2026-12-14.md`.
+
+v0.3.69 through v0.3.72 shipped outside the sheet queue (one labelled rate, a Market spot, a still pitch walk, a scrolling pay dock, catalogued dock and rails, tighter footers, the warning under the dock). Three polish offers from that chat are unstarted and are listed in the handoff.
+
+The four sheets below are still the unpicked product queue. The public `/roadmap` page still shows them. Do not start them until Cam picks one or two.
+
+## Sheet queue — still unpicked since 2026-10-30
 
 Evergreen House is on `main` (LMS 2847, 40 lots, pages `/units`, `/accounting`, `/pay`, `/tax`, `/calendar`, `/meetings`). Sample data. Payment destinations are not payable. Tax copy is not a filing.
 

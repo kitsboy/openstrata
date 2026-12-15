@@ -1,3 +1,5 @@
+> Current status lives in `SESSION-SUMMARY-2026-12-14.md`. This file is the 2026-07-01 record.
+
 # Session Summary — 2026-07-01 (Session 2)
 
 **Project:** OpenStrata / Opens Strata  

@@ -5,6 +5,19 @@
 **Last Updated:** 2026-12-14
 **Domain:** openstrata.giveabit.io
 
+## Session close — 2026-12-14 goodbye
+
+The chat that shipped v0.3.69, v0.3.70, v0.3.71, and v0.3.72 is written up in `SESSION-SUMMARY-2026-12-14.md` and at the top of `docs/KIMI-HANDOFF.md`. Production is v0.3.72. The API package is still v0.3.28 and is not on a public host.
+
+Unstarted, and not to be started without a pick:
+
+- Translate Docs, About, Pitch, and Roadmap in the marketing footer.
+- Fold the nine leftover marketing-footer links into two short columns under Resources. Keep every href.
+- Put “Pay this lot” on the warning line so a 390px screen can pay without sideways scroll.
+- The 2026-10-30 sheet queue on `/roadmap`: bank deposit reconciliation, levy collections tied to the trust, a sale-closing turnover sheet, a reserve-fund study comparison.
+
+Still outstanding, and not claimed: native-speaker review, BC legal and financial review, field Core Web Vitals. On 2026-12-14 THOR `vmi3446772` (100.77.139.2) answered Tailscale and refused 8080, 3000, and 8787.
+
 ## Recent milestone — warning under the dock, balanced marketing footer (site, `0.3.72`)
 
 - **Pay dock.** The do-not-send sentence sits under the strip at every width, in sentence case. It is no longer a chip inside the scroll row. At 1221px the strip does not overflow. At 390px the rails still scroll and the warning stays on screen.

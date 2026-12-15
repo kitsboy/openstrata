@@ -39,9 +39,9 @@ Visit the demo site and play around:
 - **Units, Accounting, Pay, Tax, Calendar, Meetings** — the workspace a council actually runs
 - **Tools** — 30+ interactive tool modules
 - **Compliance** — BC legal rules and requirements
-- **Roadmap** — phases, plus four UI upgrades waiting for a pick
+- **Roadmap** — phases, plus four sheet upgrades still waiting for a pick
 
-Before changing the product, read `docs/KIMI-HANDOFF.md` (latest session first), `docs/ROADMAP.md`, and `static/llms.txt`. The interface keeps being refined as the product grows: after every push that changes what a person sees, offer exactly four UI upgrades and wait for a pick of one or two.
+Before changing the product, read `docs/KIMI-HANDOFF.md` (latest session first), `SESSION-SUMMARY-2026-12-14.md`, `docs/ROADMAP.md`, and `static/llms.txt`. The live site is v0.3.72. The interface keeps being refined as the product grows. The `/roadmap` page still offers four unpicked sheets from 2026-10-30. Three polish offers from 2026-12-14 are in the handoff and are not started. Wait for a pick. Do not start either list on your own.
 
 The public site ships in **demo mode**: every community, balance and action you
 see is sample data, and the page labels it as such. There is no public API to
@@ -54,7 +54,7 @@ register against — the backend is self-hosted behind Tailscale by design (see
 #### Basic Workflow
 
 1. **Read the docs** — start with this README and the Manual section
-2. **Run tests** — `npm test` in the repo root (248 frontend tests as of 2026-09-30) and `npm test` inside `backend/`
+2. **Run tests** — `npm test` in the repo root and `npm test` inside `backend/`. The 2026-09-30 count of 248 frontend tests is historical. Later counts are in `.ai_docs/current-status.md`. Re-run before you rely on a number
 3. **Make a change** — open an issue or PR if you're stuck
 4. **Get feedback** — contributors review everything before merging
 

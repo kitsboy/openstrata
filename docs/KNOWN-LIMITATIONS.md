@@ -1,8 +1,19 @@
 # Known Limitations — OpenStrata
 
 **Status:** Living register — updated as the product evolves.
-**Last updated:** 2026-09-30
+**Last updated:** 2026-12-14
 **Owner:** OpenStrata engineering / product
+
+## Correction — 2026-12-14
+
+The 2026-09-30 bullets below are superseded where they conflict with this note.
+
+- The public site is v0.3.72 and still runs the Evergreen House demo. Payment destinations are not payable. The tax desk is a sample, not a filing.
+- The backend under `backend/` is Fastify and Postgres, Tailscale-only by design. There is still no public API to register against. On 2026-12-14 THOR was online and ports 8080, 3000, and 8787 refused connections. The API was not started.
+- Signed-out rate tiles can show a dated mempool.space CAD spot labelled Market. The sample 96,500 appears when that feed fails and is not badged live. A signed-in host rate is a separate path.
+- Catalog translations are drafts. Native-speaker review and BC legal and financial review are outstanding. No field Core Web Vitals baseline exists.
+- The public `/roadmap` page still offers four unpicked sheets from 2026-10-30. Three polish offers from 2026-12-14 are in `docs/KIMI-HANDOFF.md` and are not started. The September note that "the current UI polish queue is four items" is the older queue, not the December polish list.
+- Frontend and backend test counts move. The 248 and 229 figures below are 2026-09-30 history. Re-run `npm test` before relying on a count. `.ai_docs/current-status.md` records the later runs.
 
 ## Correction — 2026-09-30
 

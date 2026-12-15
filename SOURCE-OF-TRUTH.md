@@ -1,8 +1,9 @@
 # SOURCE-OF-TRUTH — OpenStrata / Hermes Strata
 
-**Generated:** July 2026 — **latest revision 2026-09-18 at v0.3.21 (Buffy, M3)**  
-**Machine:** M3 (dev) <-> M4 HERMES / Obsidian via Tailscale  
-**GitHub:** https://github.com/kitsboy/openstrata
+**Generated:** July 2026 — **latest revision 2026-12-14 at site v0.3.72 (Grok, M3)**  
+**Machine:** M3 codes. Kimi, Hermes, and Obsidian live on THOR. Do not edit `~/MASTER-BRAIN/` from M3.  
+**GitHub:** https://github.com/kitsboy/openstrata  
+**Live site:** https://openstrata.giveabit.io (Cloudflare Pages from `main`). Backend API package v0.3.28, Tailscale-only, not on a public URL.
 
 > **Version note.** This document was assembled in July 2026 and is deliberately
 > high-level; it is *not* a file-by-file index (that is `DIRECTORY-MAP.md`) and
@@ -28,7 +29,7 @@
 |---------|------|--------|
 | **Satohash** (satohash.io) | Proof layer — OpenTimestamps | v4.1 in progress |
 | **OpenStrata** (this repo) | Operations + protocol | Marketing site live |
-| **Hermes** (M4) | Orchestrator agent | Kimi on M4 |
+| **Hermes** (THOR) | Orchestrator agent | Kimi and Obsidian on THOR |
 
 ---
 
@@ -61,7 +62,7 @@ See `backend/README.md` for the backend quick start.
 | src/lib/strata-tool.ts | 30+ tool modules — product map |
 | src/lib/marketing.ts | Facts, savings, BCFSA positioning |
 | src/lib/data.ts | Mock data, API endpoints, jobs, units |
-| src/lib/nav.ts | Navigation — two inline links plus Building, Library, and Company. Update here for new pages |
+| src/lib/nav.ts | Header, breadcrumbs, and search. The marketing footer product column is chosen in `src/routes/+layout.svelte` (seven catalog links). Do not shorten `navItems` to restyle that column |
 | src/lib/demo/ | Evergreen House sample (40 lots). Do not replace `src/lib/units.ts` `demoUnits` |
 | src/routes/tools/wizard/+page.svelte | Building Template Wizard — 8-step onboarding (Phase 2) |
 | docs/BC-STRATA-COMPLIANCE.md | Compliance markdown archive |
@@ -84,7 +85,7 @@ See `backend/README.md` for the backend quick start.
 | /meetings | Council, AGM, votes |
 | /about | Marketing, cost savings, product stack |
 | /compliance | BC compliance knowledge base |
-| /roadmap | Paths, timeline, jurisdictions, and the four UI upgrades waiting for a pick |
+| /roadmap | Paths, timeline, jurisdictions, and the four sheet upgrades still waiting for a pick |
 | /tools | Strata Tool hub (30+ modules) |
 | /tools/wizard | Building Template Wizard — 8-step onboarding |
 | /docs | Framework docs index |
@@ -159,10 +160,10 @@ bearer token.
 3. Do NOT rebuild from scratch — extend existing SvelteKit site
 4. [x] Building Template Wizard live at /tools/wizard
 5. [x] Evergreen House workspace live (2026-09-30). Sample data. Payment strings are not payable. Tax copy is not a filing
-6. UI refinement continues as the product grows. Four upgrades are offered and not started (see `docs/ROADMAP.md`). Wait for Cam to pick one or two. Do not start the queue. After every later UI push, offer exactly four again and replace anything that shipped
+6. UI refinement continues. The public `/roadmap` page still offers four unpicked sheets from 2026-10-30 (bank deposit reconciliation, levy collections tied to the trust, a sale-closing turnover sheet, a reserve-fund study comparison). Wait for Cam to pick. v0.3.69 through v0.3.72 shipped outside that queue. Three further polish offers (footer translations, two columns for the leftover footer links, Pay this lot on the warning line) are in `docs/KIMI-HANDOFF.md` and are not started. Do not start either list before a pick
 7. Coordinate with Satohash handoff when Cam ready
 8. Do not pop the stash `stale-base layout rewrite before moving to v0.3.28`. Do not force-push `main`. Do not replace `src/lib/units.ts` `demoUnits` with the 40-lot story
-9. **Open question for Kimi (v0.3.34):** is the Phase 3 backend deployed on any host? The site, the API, `CORS_ORIGINS`, `AUTH_SECRET` and the migrations all need one real host before live data can be verified end to end. See the prompt in `docs/KIMI-HANDOFF.md`.
+9. **API host, checked 2026-12-14 (read-only):** THOR `vmi3446772` (100.77.139.2) was online. Health checks on ports 8080, 3000, and 8787 were connection refused. The OpenStrata API was not started, and production `PUBLIC_API_BASE_URL` was not set. Migration `0010` is in the repo and has passed the local database gate. It is not applied on a public host. Do not start Docker, open ufw, or publish Postgres from M3.
 10. **Never paste secrets into Obsidian, this file or chat.** Environment variables are reported as *set / not set*, never as values.
 
 ---
