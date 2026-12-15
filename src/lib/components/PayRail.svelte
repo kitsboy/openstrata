@@ -120,16 +120,11 @@
 				href="/pay?unit={unit.id}"
 				class="ml-auto shrink-0 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-bold text-slab-ink no-underline transition-colors hover:bg-slab-line"
 			>{$copy.payDockPay}</a>
-
-			<span
-				class="hidden shrink-0 rounded-full bg-slab-raised px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slab-muted sm:inline"
-			>
-				{fill($copy.payDockDemo, { plan: building.plan })}
-			</span>
 		</div>
-		<!-- On a phone the warning is its own line. A sideways scroll was the only
-		     way to read "do not send funds", and that is the line that has to be seen. -->
-		<p class="px-4 pb-2 text-xs font-semibold leading-snug text-slab-muted sm:hidden">
+		<!-- The warning stays out of the scrolling chips. On a wide window it was
+		     the piece that ran past the fade, and uppercase made the translated
+		     sentence read as a shout. -->
+		<p class="px-4 pb-2 text-xs font-semibold leading-snug text-slab-muted sm:px-6">
 			{fill($copy.payDockDemo, { plan: building.plan })}
 		</p>
 	</div>

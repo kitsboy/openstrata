@@ -1,3 +1,20 @@
+## Session — 2026-12-14 (warning under the dock, balanced footer)
+
+**Done:**
+- Site v0.3.72. The do-not-send line sits under the pay dock at every width, in sentence case, and is out of the scrolling chips. At 1221px the strip no longer overflows. At 390px the rails still scroll and the warning stays fully on screen.
+- The marketing footer product column is the home footer's seven catalog links. Docs, About, Pitch, and Roadmap are in Resources. Strata Tool, Compliance, legal library, Templates, documents, FAQ, Changelog, Blog, and RSS remain in one row under the columns.
+- Ego Lite was upgraded. The skill guide was re-read and printed no further update notice.
+- Verified: Svelte check 0/0, 22 tests (nav, i18n, home). Browser at 1221px and 390px. French product links translated. Footer Roadmap opened `/roadmap`. Page overflow stayed 0.
+
+**Decisions:**
+- The warning is always under the strip, including when the row has room. Putting it back into the chips only when it fits would flicker as the row crossed the overflow edge.
+- `navItems` is unchanged, so breadcrumbs and search still see every destination. The footer split lives in the layout only.
+- Docs, About, Pitch, and Roadmap keep the header's English labels. The seven product links use the catalog.
+- The public API stays closed. Backend API remains v0.3.28.
+
+**Git State:**
+- This entry travels in the v0.3.72 commit; use `git log -1` and `git log --oneline origin/main..HEAD` for the exact SHA. Backend API remains v0.3.28. Push to `main` is the Cloudflare Pages deploy.
+
 ## Session — 2026-12-14 (pay-dock copy, checkout rails, footer polish)
 
 **Done:**

@@ -2,6 +2,8 @@
 title: Changelog
 project: openstrata
 version_history:
+-  version: 0.3.72
+-  summary: "The do-not-send line sits under the pay dock in sentence case, out of the scrolling chips. The marketing footer product column matches the home footer's seven links, and Docs, About, Pitch, and Roadmap sit in Resources. Every other destination stays in a single row under those columns. Catalog strings remain drafts. The public API host is still not deployed."
 -  version: 0.3.71
 -  summary: "The pay dock and the checkout rails read the catalog in all nine locales. On a phone the do-not-send line sits under the amount, so it is visible without a sideways scroll. Both footers use tighter type and keep every link. The home legal line clears the phone nav. These catalog strings are drafts. The public API host is still not deployed."
 -  version: 0.3.70
@@ -180,6 +182,20 @@ owner: Nova (Product Management & Documentation)
 ---
 
 # Changelog
+
+## [0.3.72] — 2026-12-14
+
+### Changed
+- The do-not-send warning sits under the pay dock at every width, in sentence case, and is no longer a chip in the scrolling strip. At 1221px the strip no longer overflows. At 390px the rail chips still scroll, and the warning stays fully on screen.
+- The marketing footer product column is the same seven links as the home footer. Docs, About, Pitch, and Roadmap sit in Resources. Strata Tool, Compliance, the legal library, Templates, print-ready documents, FAQ, Changelog, Blog, and RSS stay in one row under the columns.
+
+### Verified
+- Svelte check 0 errors / 0 warnings. Nav, i18n, and home tests passed (22). In the browser at 1221px the warning read as a sentence, page overflow stayed 0, and the four footer columns ended on the same line. French showed the warning and the seven product links translated. Opening Roadmap from the footer landed on /roadmap. At 390px the warning was fully on screen, the rail strip still faded on the right, and the footer legal line cleared the phone nav. Not a public API host. Field Core Web Vitals were not measured.
+
+### Known issues
+- Docs, About, Pitch, and Roadmap in the marketing footer use the header's English labels. The seven product links use the catalog.
+- THOR is on the tailnet with nothing listening on 8080, 3000, or 8787. Migration 0010 is not applied on a public host.
+- Catalog strings are drafts. Native-speaker review, BC legal review, and field Core Web Vitals remain outstanding.
 
 ## [0.3.71] — 2026-12-14
 

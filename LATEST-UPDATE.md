@@ -1,5 +1,17 @@
 # OpenStrata — Last Updated 2026-12-14 by Grok
 
+Brief: v0.3.72 puts the do-not-send line under the pay dock in sentence case and balances the marketing footer. Ego Lite was upgraded. The public API host remains closed.
+
+Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.
+
+> The warning is no longer a chip in the scrolling strip. The marketing footer product column is the home footer's seven links. Docs, About, Pitch, and Roadmap sit in Resources, and the other destinations stay in one row underneath.
+>
+> **Verified:** Svelte check 0/0, 22 tests, browser at 1221px and 390px, French product links, Roadmap opened from the footer. Not verified: a public API host, native-speaker review, BC legal review, field Core Web Vitals.
+
+---
+
+# OpenStrata — Last Updated 2026-12-14 by Grok
+
 Brief: v0.3.71 puts the pay dock and checkout rails in the catalog, shows the do-not-send line on a phone, and tightens both footers. THOR is on the tailnet with no API listening. Native-speaker review and field Core Web Vitals remain open.
 
 Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.

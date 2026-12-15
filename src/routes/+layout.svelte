@@ -64,6 +64,25 @@
   const currentYear = new Date().getFullYear();
   const appVersion = packageJson.version;
 
+  // The flat nav stays the breadcrumb source. The footer splits it so the
+  // product column matches the home footer and the four columns end together.
+  const footerResourceHrefs = ['/docs', '/about', '/pitch', '/roadmap'] as const;
+  const footerSkip = new Set<string>([
+    '/',
+    '/units',
+    '/accounting',
+    '/pay',
+    '/tax',
+    '/calendar',
+    '/meetings',
+    ...footerResourceHrefs
+  ]);
+  const footerResourceLinks = footerResourceHrefs.flatMap((href) => {
+    const item = navItems.find((entry) => entry.href === href);
+    return item ? [item] : [];
+  });
+  const footerMore = navItems.filter((item) => !footerSkip.has(item.href));
+
   /** Active state for a top-level link, including its nested routes. */
   function isCurrent(href: string) {
     const path = $page.url.pathname;
@@ -206,7 +225,15 @@
         </div>
         <div class="lg:col-span-3">
           <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.product}</h3>
-          <ul class="space-y-1.5">{#each navItems as item}<li><a href={item.href} class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{item.label}</a></li>{/each}</ul>
+          <ul class="space-y-1.5">
+            <li><a href="/" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.overview}</a></li>
+            <li><a href="/units" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navUnits}</a></li>
+            <li><a href="/accounting" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navAccounting}</a></li>
+            <li><a href="/pay" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navPay}</a></li>
+            <li><a href="/tax" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navTaxCra}</a></li>
+            <li><a href="/calendar" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navCalendar}</a></li>
+            <li><a href="/meetings" class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{$copy.navMeetings}</a></li>
+          </ul>
         </div>
         <div class="lg:col-span-3">
           <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.jurisdiction}</h3>
@@ -214,6 +241,7 @@
         </div>
         <div class="lg:col-span-3">
           <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.resources}</h3>
+          <ul class="mb-3 space-y-1.5">{#each footerResourceLinks as item}<li><a href={item.href} class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{item.label}</a></li>{/each}</ul>
           <div class="space-y-3">
             <JobsDropdown />
             <button class="flex w-full items-center justify-center gap-2 rounded-lg border border-bitcoin/30 bg-bitcoin/10 px-3 py-2 text-[13px] font-semibold text-bitcoin transition-colors hover:border-bitcoin/50" onclick={() => (donateOpen = true)}><Icon name="bitcoin" class="h-3.5 w-3.5" /><Icon name="lightning" class="h-3.5 w-3.5" /> {$copy.donate} BTC/LN</button>
@@ -221,7 +249,10 @@
           </div>
         </div>
       </div>
-      <div class="mt-8 flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+      <nav class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5" aria-label={$copy.resources}>
+        {#each footerMore as item}<a href={item.href} class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{item.label}</a>{/each}
+      </nav>
+      <div class="mt-6 flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <p class="text-[12px] leading-relaxed text-slate-500">&copy; {currentYear} Give A Bit · OpenStrata v{appVersion} · <a href="/privacy" class="no-underline transition-colors hover:text-brand-600">{$copy.privacy}</a> · <a href="/terms" class="no-underline transition-colors hover:text-brand-600">{$copy.terms}</a><br />{$copy.footerCookieNotice}</p>
         <p class="max-w-md text-[12px] leading-relaxed text-slate-500 sm:text-right">{$copy.bcFirstMvp} {$copy.legalDisclaimer}</p>
       </div>

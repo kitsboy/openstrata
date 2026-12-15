@@ -1,9 +1,16 @@
 # Current Status — OpenStrata
 
-**Site/product version:** v0.3.71
+**Site/product version:** v0.3.72
 **Backend API version:** v0.3.28
 **Last Updated:** 2026-12-14
 **Domain:** openstrata.giveabit.io
+
+## Recent milestone — warning under the dock, balanced marketing footer (site, `0.3.72`)
+
+- **Pay dock.** The do-not-send sentence sits under the strip at every width, in sentence case. It is no longer a chip inside the scroll row. At 1221px the strip does not overflow. At 390px the rails still scroll and the warning stays on screen.
+- **Marketing footer.** The product column is the home footer's seven links, from the catalog. Docs, About, Pitch, and Roadmap sit in Resources. The other destinations stay in one row under the columns, so nothing left the footer. The four columns end on the same line.
+- Verified: Svelte check 0/0, nav, i18n, and home tests **22 passed**. Browser at 1221px and 390px. French warning and product links translated. Roadmap in the footer opened `/roadmap`. Page overflow stayed 0.
+- Ego Lite was upgraded and the skill guide was re-read. No further update notice.
 
 ## Recent milestone — catalogued pay dock, checkout rail names, tighter footers (site, `0.3.71`)
 
