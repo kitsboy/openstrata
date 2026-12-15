@@ -193,6 +193,11 @@ export interface RailInvoice {
   fiatLockedBasis?: number;
   /** Raw units: sat for BTC rails, sats for LN, fiat bp otherwise. */
   amountSat?: number;
+  /**
+   * CAD per BTC the sats were computed with (`toInt` of the supplied rate).
+   * Absent when that rate is not positive — missing means unknown, not zero.
+   */
+  cadPerBtc?: number;
   expiresAt?: string; // ISO; required for LNURL rate lock
   note?: string;
 }
@@ -207,7 +212,9 @@ export function railIsBitcoinDenominated(rail: Rail): boolean {
  *  - lightning: sets an expiry 15 minutes from `nowUtc` (LNURL CAD rate lock).
  *  - bitcoin-denominated rails parse the CAD basis into sats using the supplied
  *    `cadPerBtc` (string or number), rounding to 0 sats fraud-check (>= 1).
- *  - nostr: emits an npub notice (identity, not a transfer) — no amount.
+ *    A positive `toInt` rate is echoed as `cadPerBtc`. Omitted when the rate is 0.
+ *  - fiat quotes echo that same positive rate; they do not invent one.
+ *  - nostr: emits an npub notice (identity, not a transfer) — no amount, no rate.
  */
 export function quotePayment(
   seed: PaymentRequestSeed,
@@ -246,7 +253,8 @@ export function quotePayment(
       invoice: recipient,
       amountSat: satsFromCadBasis(seed.amountBasis, rate),
       fiatLockedBasis: seed.amountBasis,
-      expiresAt: expiresAt.toISOString()
+      expiresAt: expiresAt.toISOString(),
+      ...echoedCadPerBtc(rate)
     };
   }
 
@@ -257,7 +265,8 @@ export function quotePayment(
       invoice: recipient,
       network: 'mainnet',
       amountSat: satsFromCadBasis(seed.amountBasis, rate),
-      fiatLockedBasis: seed.amountBasis
+      fiatLockedBasis: seed.amountBasis,
+      ...echoedCadPerBtc(rate)
     };
   }
 
@@ -266,8 +275,13 @@ export function quotePayment(
     return { ...base, note: seed.note ?? `dm to ${seed.unitRef}` };
   }
 
-  // fiat
-  return { ...base, fiatLockedBasis: seed.amountBasis };
+  // fiat — no sat conversion, but a positive supplied rate is still the one quoted.
+  return { ...base, fiatLockedBasis: seed.amountBasis, ...echoedCadPerBtc(toInt(cadPerBtc)) };
+}
+
+/** Attach the rate actually used. Zero (and non-positive) is omitted, not stored as 0. */
+function echoedCadPerBtc(rate: number): { cadPerBtc: number } | Record<string, never> {
+  return rate > 0 ? { cadPerBtc: rate } : {};
 }
 
 function toInt(v: number | string): number {

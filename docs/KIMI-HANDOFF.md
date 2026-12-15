@@ -1,3 +1,23 @@
+## Session — 2026-12-14 (market spot, still pitch walk, scrolling pay dock)
+
+**Done:**
+- Site v0.3.70. Signed-out rate tiles read a dated mempool.space CAD spot and label it Market. A failed feed stays on the sample `96_500` and is not badged live. The sparkline path is still sample-only.
+- Payment quotes return the CAD-per-BTC integer used for the sats and store it (`0010_payment_quote_rate.sql`). A replay returns that stored rate. Checkout shows Sample, Market, or Host, and a server echo replaces the client lock.
+- The pitch sample walk is off until Play. Host and market figures are not walked. The green dot stays off unless the visitor is signed in.
+- The pay dock scrolls inside itself at 1221px and 390px. A fade shows only on an edge that is still clipped. The page does not widen.
+- Nineteen catalog keys in all nine locales (drafts). Sitemap lastmod follows the route file plus one level of data imports, excluding i18n, locales, and components.
+- Verified: **897 frontend tests across 94 files**, Svelte check 0/0, translation audit 2167 keys, backend rails and server tests 61. Browser: dock scroll at both widths; tools and a demo checkout at Market **$66,032** (the feed's own CAD field) with no sample path; with the feed blocked, the pitch pill held **$96,500** for 4.5s, Play moved it to about $96,634, and Stop replaced Play. No green live dot.
+
+**Decisions:**
+- `96_500` stays the fallback sample. It is not relabelled as a quote. A market number is never badged Host or Live.
+- Historical pay receipts keep `$135,820`.
+- The API host was not deployed. Cloudflare Pages deploys the static site from `main`. The backend still waits on tailnet, bitcoind, and LND. `LiveRateProvider` is already wired on that host; it is not on a public URL.
+- Native-speaker review, BC legal and financial review, and field Core Web Vitals were not done and are not claimed.
+- PayRail's own labels are still English. Locale files are still one long line. Backend API stays v0.3.28.
+
+**Git State:**
+- This entry travels in the v0.3.70 commit; use `git log -1` and `git log --oneline origin/main..HEAD` for the exact SHA. Backend API remains v0.3.28. Push to `main` is the Cloudflare Pages deploy.
+
 ## Session — 2026-12-14 (one CAD/BTC figure, sample labels, custody today)
 
 **Done:**

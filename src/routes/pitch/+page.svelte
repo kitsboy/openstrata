@@ -67,21 +67,37 @@
 	)?.annualCost ?? 9000;
 	const annualSavings = creditAnnualCost - hermesAnnualCost;
 
+	type PitchRateSource = 'sample' | 'loading' | 'host' | 'unavailable' | 'market';
+
+	function pitchSource(source: string): PitchRateSource {
+		if (source === 'host' || source === 'loading' || source === 'unavailable' || source === 'market') return source;
+		return 'sample';
+	}
+
 	let btcCad = $state(DEMO_CAD_PER_BTC);
 	let crfBalance = $state(treasuryHistory[treasuryHistory.length - 1].crf * 58);
 	// Live mode: a signed-in session can read the council's real numbers.
 	let live = $state(false);
 	let liveCrf = $state<number | null>(null);
-	let hostRate = $state<number | null>(null);
+	let rateSource = $state<PitchRateSource>('sample');
+	let snapshotCad = $state(DEMO_CAD_PER_BTC);
+	let walking = $state(false);
+	const walkBlocked = $derived(live || rateSource === 'host' || rateSource === 'market');
+	const shownCad = $derived(walkBlocked ? snapshotCad : btcCad);
 
 	onMount(() => {
 		ensureCadRate();
 		const unsubRate = cadRate.subscribe((snap) => {
-			hostRate = snap.source === 'host' && snap.cadPerBtc > 0 ? snap.cadPerBtc : null;
+			rateSource = pitchSource(snap.source);
+			if (snap.cadPerBtc > 0) snapshotCad = snap.cadPerBtc;
+			if (rateSource === 'host' || rateSource === 'market') walking = false;
+			// Host and market numbers are not a walk baseline.
+			if (!walking && rateSource === 'sample' && snap.cadPerBtc > 0) btcCad = snap.cadPerBtc;
 		});
 		const unsubscribe = auth.subscribe((session) => {
 			live = session.status === 'signed-in';
 			if (live) {
+				walking = false;
 				// Real CRF balance from the hash-chained ledger. The CAD/BTC rate
 				// comes from the shared store, so this page cannot disagree with
 				// the dashboard tiles. Best-effort: a failure keeps the demo numbers.
@@ -109,8 +125,8 @@
 	});
 
 	$effect(() => {
-		// The walk is a demo stand-in — never simulate over a live host value.
-		if (live) return;
+		// Off until the visitor asks. Never walks a signed-in, host, or market figure.
+		if (!walking || walkBlocked) return;
 		const interval = setInterval(() => {
 			btcCad += (Math.random() - 0.48) * 280;
 			crfBalance += Math.floor((Math.random() - 0.3) * 120);
@@ -160,9 +176,18 @@
 							{#if live}{$copy.liveLabel} {$copy.liveDataBadge}{:else}{$copy.demo}{/if} {formatDate(updatedAt, $locale, { year: 'numeric', month: 'long', day: 'numeric' })}
 						</span>
 						<span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-1.5 text-xs font-semibold text-slate-600">
-							{hostRate ? $copy.checkoutRateHost : $copy.checkoutRateSample}
-							· ₿ {formatCurrency(hostRate ?? btcCad, $locale, { maximumFractionDigits: 0 })}
+							{rateSource === 'host' ? $copy.checkoutRateHost : rateSource === 'market' ? $copy.rateMarket : $copy.checkoutRateSample}
+							· ₿ {formatCurrency(shownCad, $locale, { maximumFractionDigits: 0 })}
 						</span>
+						{#if !walkBlocked}
+							<button
+								type="button"
+								class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-1.5 text-xs font-semibold text-slate-600 print:hidden"
+								onclick={() => (walking = !walking)}
+							>
+								{walking ? $copy.pitchWalkStop : $copy.pitchWalkPlay}
+							</button>
+						{/if}
 					</div>
 				</div>
 				<div class="grid grid-cols-2 gap-4 max-w-md lg:max-w-none">

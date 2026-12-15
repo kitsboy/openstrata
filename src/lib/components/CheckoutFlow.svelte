@@ -25,7 +25,14 @@
   let copied = $state(false);
   /** Rate locked when the quote was made. Null until then, so the form shows the shared tile. */
   let quotedRate = $state<number | null>(null);
-  let quotedHost = $state(false);
+  /** Label locked with the quote. A server echo is a host rate. Market is not host. */
+  let quotedKind = $state<'host' | 'market' | 'sample' | null>(null);
+
+  function rateKind(source: string): 'host' | 'market' | 'sample' {
+    if (source === 'host') return 'host';
+    if (source === 'market') return 'market';
+    return 'sample';
+  }
 
   const RAILS = [
     { id: 'fiat', label: 'Fiat (CAD)', icon: 'coins' },
@@ -76,20 +83,26 @@
   const receiveLabel = $derived(quote?.receiveLabel ?? demoLabel);
 
   const shownRate = $derived(quotedRate ?? ($cadRate.cadPerBtc > 0 ? $cadRate.cadPerBtc : DEMO_CAD_PER_BTC));
-  const rateIsHost = $derived(quotedRate !== null ? quotedHost : $cadRate.source === 'host');
+  const shownKind = $derived(quotedKind ?? rateKind($cadRate.source));
 
   async function requestQuote() {
     error = '';
     busy = true;
     const snap = get(cadRate);
     quotedRate = snap.cadPerBtc > 0 ? snap.cadPerBtc : DEMO_CAD_PER_BTC;
-    quotedHost = snap.source === 'host';
+    quotedKind = rateKind(snap.source);
     try {
       const res = await quotePayment({
         rail, refId: `fees-${Date.now()}`, unitRef, amountBasis,
         currency: 'CAD', recipient
       });
       quote = res.invoice;
+      // Those sats came from the host, so the figure beside them is the host's
+      // rate — not the client lock taken before the request.
+      if (typeof res.invoice.cadPerBtc === 'number' && res.invoice.cadPerBtc > 0) {
+        quotedRate = res.invoice.cadPerBtc;
+        quotedKind = 'host';
+      }
     } catch {
       // Honest demo quote — same shape the backend returns (idempotent code,
       // locked sats), clearly a simulation until a host is connected.
@@ -127,7 +140,7 @@
     confirmed = null;
     copied = false;
     quotedRate = null;
-    quotedHost = false;
+    quotedKind = null;
   }
 
   async function copyInvoice() {
@@ -153,7 +166,7 @@
       </h3>
       <p class="mt-1 text-sm text-slate-500">{$copy.checkoutHint}</p>
       <p class="mt-2 text-xs font-semibold text-slate-500">
-        {rateIsHost ? $copy.checkoutRateHost : $copy.checkoutRateSample}
+        {shownKind === 'host' ? $copy.checkoutRateHost : shownKind === 'market' ? $copy.rateMarket : $copy.checkoutRateSample}
         · {formatCurrency(shownRate, $locale, { maximumFractionDigits: 0 })}
       </p>
     </div>
@@ -168,7 +181,7 @@
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptTxid}</dt><dd class="truncate font-mono text-xs font-semibold text-slate-700">{$copy.unitLabel} {unitRef}</dd></div>
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.checkoutAmount}</dt><dd class="font-bold text-slate-800">{formatCurrency(amountBasis / 100, $locale)}</dd></div>
         <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptSats}</dt><dd class="font-bold text-bitcoin">{sats.toLocaleString()} sats</dd></div>
-        <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptRate}</dt><dd class="font-semibold text-slate-700">{formatCurrency(shownRate, $locale, { maximumFractionDigits: 0 })} <span class="text-[10px] font-bold uppercase text-slate-400">{rateIsHost ? $copy.checkoutRateHost : $copy.checkoutRateSample}</span></dd></div>
+        <div><dt class="text-[10px] font-bold text-slate-400 uppercase">{$copy.receiptRate}</dt><dd class="font-semibold text-slate-700">{formatCurrency(shownRate, $locale, { maximumFractionDigits: 0 })} <span class="text-[10px] font-bold uppercase text-slate-400">{shownKind === 'host' ? $copy.checkoutRateHost : shownKind === 'market' ? $copy.rateMarket : $copy.checkoutRateSample}</span></dd></div>
       </dl>
       <div class="mt-3 flex flex-wrap items-center gap-2">
         <code class="rounded-lg bg-surface-2 px-2 py-1 text-xs text-bc-blue">{confirmed.referenceCode}</code>

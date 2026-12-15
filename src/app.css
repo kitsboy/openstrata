@@ -1180,11 +1180,24 @@ kbd { padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; color
 ::selection { background: color-mix(in srgb, var(--color-brand-500) 26%, transparent); }
 main h1, main h2 { text-wrap: balance; }
 /* The slab is a scroll container on mobile (the pay dock overflows on a narrow
-   phone). Its default scrollbar is a bright OS-blue bar across the brand navy. */
-.slab-scroll { scrollbar-width: thin; scrollbar-color: var(--color-slab-line) transparent; }
+   phone). Its default scrollbar is a bright OS-blue bar across the brand navy.
+   min-width: 0 keeps a flex child's min-width:auto from widening the page. */
+.slab-scroll { min-width: 0; scrollbar-width: thin; scrollbar-color: var(--color-slab-line) transparent; }
 .slab-scroll::-webkit-scrollbar { height: 6px; }
 .slab-scroll::-webkit-scrollbar-thumb { background: var(--color-slab-line); border-radius: 999px; }
 .slab-scroll::-webkit-scrollbar-track { background: transparent; }
+.slab-scroll-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.slab-scroll-fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px);
+  mask-image: linear-gradient(to right, transparent, #000 16px);
+}
+.slab-scroll-fade-left.slab-scroll-fade-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+}
 
 /* Marketing mobile bottom dock — mirrors the dashboard's floating nav so every
    page has the same navigation on phones. Hidden on desktop. */

@@ -14,6 +14,50 @@ export type ChangelogRelease = {
 /** Releases with full notes, newest first. */
 export const changelogReleases: ChangelogRelease[] = [
   {
+    "version": "0.3.70",
+    "date": "2026-12-14",
+    "groups": [
+      {
+        "label": "Added",
+        "items": [
+          "Signed-out visitors get a dated public CAD spot from mempool.space (source: market). A failed or non-positive feed stays on the sample 96_500 and is not badged live. The sparkline still draws a path only for the sample.",
+          "POST /api/v1/payments/quote returns cadPerBtc when the rate used for the sats is a positive integer. Migration 0010_payment_quote_rate.sql stores that integer on payment_request. A replay returns the stored rate. A rate of 0, and rows from before this column, omit the field.",
+          "Nineteen catalog keys in all nine locales: the rate pair, the market chip and note, the DCA period, budget, quote, sats and Form B line, the three frequencies, six rail names, and the pitch play and stop labels. These are drafts."
+        ]
+      },
+      {
+        "label": "Changed",
+        "items": [
+          "The pitch sample walk is off until the visitor presses play. A signed-in session, a host rate and a market spot are not walked. The green dot stays only while signed in.",
+          "The pay dock scrolls inside itself. A fade appears on an edge only while that edge is clipped.",
+          "Checkout labels the figure Sample, Market or Host. A server echo replaces the lock with the host rate.",
+          "Sitemap lastmod is the newest git date among the route file and its direct data imports, one level. src/lib/i18n.ts, locale catalogs and components are excluded so shared chrome does not stamp every URL. /search stays out."
+        ]
+      },
+      {
+        "label": "Fixed",
+        "items": [
+          "The pay dock no longer widens the page when the rail names or the do-not-send chip do not fit."
+        ]
+      },
+      {
+        "label": "Verified",
+        "items": [
+          "Frontend 897 tests across 94 files, Svelte check 0 errors / 0 warnings, translation audit of 2167 English keys. Backend rails and server tests (61) cover the echoed rate, including a replay that keeps the stored figure. In the browser, at 1221px and 390px the pay dock stays inside the page and scrolls, so E-transfer and the do-not-send chip can each be brought fully into the strip. A fade shows only on an edge that is still clipped. With mempool.space answering, the tools tiles and a demo checkout showed Market at $66,032, the CAD figure that feed returned, and the sparkline drew no sample path. With that feed blocked, the pitch pill stayed on the sample $96,500 until Play, then moved, and the green dot stayed off. Not a live host. Field Core Web Vitals were not measured."
+        ]
+      },
+      {
+        "label": "Known issues",
+        "items": [
+          "The public API host is not deployed. Pushing main deploys the static site to Cloudflare Pages. The self-hosted backend still waits on tailnet, bitcoind and LND.",
+          "A market spot is a mempool.space price, not a council quote. The sample 96_500 is the fallback when that feed does not answer, and it is not a market price.",
+          "Historical pay receipts keep the rate they locked at ($135,820).",
+          "The pay dock's own labels are still English. Locale files are still one long line. Native-speaker review, BC legal and financial review, and field Core Web Vitals remain outstanding."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.3.69",
     "date": "2026-12-14",
     "groups": [

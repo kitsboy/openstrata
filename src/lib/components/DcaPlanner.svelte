@@ -4,7 +4,7 @@
    *  shows the Form B disclosure % so the council can see what it is voting on.
    *  Live: POST /treasury/dca/plan when signed in; demo: same math locally. */
   import { onMount } from 'svelte';
-  import { copy, formatCurrency, locale } from '$lib/i18n';
+  import { copy, fill, formatCurrency, locale } from '$lib/i18n';
   import { auth } from '$lib/api/auth';
   import { DEMO_CAD_PER_BTC } from '$lib/api/rails';
   import { cadRate, ensureCadRate } from '$lib/api/cad-rate';
@@ -13,12 +13,20 @@
   import Icon from './Icon.svelte';
 
   type Frequency = 'weekly' | 'biweekly' | 'monthly';
+  type PlannerSource = 'sample' | 'loading' | 'host' | 'unavailable' | 'market';
 
-  const FREQS: Array<{ id: Frequency; label: string }> = [
-    { id: 'weekly', label: 'Weekly' },
-    { id: 'biweekly', label: 'Bi-weekly' },
-    { id: 'monthly', label: 'Monthly' }
-  ];
+  const FREQS: Frequency[] = ['weekly', 'biweekly', 'monthly'];
+
+  function plannerSource(source: string): PlannerSource {
+    if (source === 'loading' || source === 'host' || source === 'unavailable' || source === 'market') return source;
+    return 'sample';
+  }
+
+  function frequencyLabel(id: Frequency, labels: { dcaWeekly: string; dcaBiweekly: string; dcaMonthly: string }): string {
+    if (id === 'weekly') return labels.dcaWeekly;
+    if (id === 'biweekly') return labels.dcaBiweekly;
+    return labels.dcaMonthly;
+  }
 
   let frequency = $state<Frequency>('monthly');
   let periods = $state(12);
@@ -26,7 +34,7 @@
   let annualBudgetBasis = $state(420_000); // $4,200/yr operating
   let cadPerBtc = $state(DEMO_CAD_PER_BTC);
   let rateEdited = $state(false);
-  let rateSource = $state<'sample' | 'loading' | 'host' | 'unavailable'>('sample');
+  let rateSource = $state<PlannerSource>('sample');
   let plan = $state<{ totalCadBasis: number; disclosurePct: number; perPeriodSats: number } | null>(null);
   let live = $state(false);
 
@@ -34,10 +42,11 @@
     ensureCadRate();
     const unsubscribe = auth.subscribe((s) => (live = s.status === 'signed-in'));
     const unsubRate = cadRate.subscribe((snap) => {
-      rateSource = snap.source;
-      // Loading keeps the number already on screen. Unavailable puts the sample
-      // figure back, unless the treasurer has typed their own.
-      if (!rateEdited && snap.cadPerBtc > 0 && snap.source !== 'loading') {
+      rateSource = plannerSource(snap.source);
+      // Loading keeps the number already on screen. Sample, host, and market
+      // copy in until the treasurer types their own. Unavailable puts the
+      // sample figure back on the same path.
+      if (!rateEdited && snap.cadPerBtc > 0 && plannerSource(snap.source) !== 'loading') {
         cadPerBtc = snap.cadPerBtc;
       }
     });
@@ -101,27 +110,27 @@
     <label class="block">
       <span class="text-[10px] font-bold text-slate-400 uppercase">{$copy.dcaFrequency}</span>
       <div class="mt-1 flex flex-wrap gap-1">
-        {#each FREQS as f}
-          <button class="rounded-lg border px-2 py-1.5 text-[11px] font-semibold {frequency === f.id ? 'border-bitcoin/40 bg-bitcoin/10 text-bitcoin' : 'border-border bg-surface-2 text-slate-500'}" onclick={() => (frequency = f.id)}>{f.label}</button>
+        {#each FREQS as id}
+          <button class="rounded-lg border px-2 py-1.5 text-[11px] font-semibold {frequency === id ? 'border-bitcoin/40 bg-bitcoin/10 text-bitcoin' : 'border-border bg-surface-2 text-slate-500'}" onclick={() => (frequency = id)}>{frequencyLabel(id, $copy)}</button>
         {/each}
       </div>
     </label>
     <label class="block">
-      <span class="text-[10px] font-bold text-slate-400 uppercase">Periods</span>
+      <span class="text-[10px] font-bold text-slate-400 uppercase">{$copy.dcaPeriods}</span>
       <input type="number" min="1" max="104" bind:value={periods} class="mt-1 w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold text-slate-800" />
     </label>
   </div>
 
   <div class="mt-3 grid gap-3 sm:grid-cols-2">
     <label class="block">
-      <span class="text-[10px] font-bold text-slate-400 uppercase">Annual operating budget (CAD)</span>
+      <span class="text-[10px] font-bold text-slate-400 uppercase">{$copy.dcaBudget}</span>
       <input type="number" min="0" bind:value={annualBudgetBasis} class="mt-1 w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold text-slate-800" />
     </label>
     <label class="block">
-      <span class="text-[10px] font-bold text-slate-400 uppercase">CAD/BTC (quote)</span>
+      <span class="text-[10px] font-bold text-slate-400 uppercase">{$copy.dcaQuote}</span>
       <input type="number" min="0" bind:value={cadPerBtc} oninput={() => (rateEdited = true)} class="mt-1 w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold text-slate-800" />
       <span class="mt-1 block text-[11px] font-medium normal-case leading-relaxed tracking-normal text-slate-500">
-        {rateEdited || rateSource === 'host' ? $copy.dcaRateHintHost : rateSource === 'unavailable' ? $copy.rateUnavailable : $copy.dcaRateHintSample}
+        {rateEdited || rateSource === 'host' ? $copy.dcaRateHintHost : rateSource === 'market' ? $copy.rateMarketNote : rateSource === 'unavailable' ? $copy.rateUnavailable : $copy.dcaRateHintSample}
       </span>
     </label>
   </div>
@@ -136,7 +145,7 @@
           <p class="text-lg font-black text-slate-800">{formatCurrency(plan.totalCadBasis / 100, $locale)}</p>
         </div>
         <div>
-          <p class="text-[10px] font-bold text-slate-400 uppercase">Sats / period</p>
+          <p class="text-[10px] font-bold text-slate-400 uppercase">{$copy.dcaSatsPeriod}</p>
           <p class="text-lg font-black text-bitcoin">{plan.perPeriodSats.toLocaleString()}</p>
         </div>
         <div>
@@ -146,7 +155,7 @@
       </div>
       <p class="mt-3 flex items-start gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-700">
         <Icon name="alert" class="h-3.5 w-3.5 mt-0.5 shrink-0" />
-        {$copy.eduDca}: {$copy.eduDcaText} — this {plan.disclosurePct.toFixed(1)}% must be disclosed on Form B.
+        {$copy.eduDca}: {$copy.eduDcaText} — {fill($copy.dcaFormB, { pct: plan.disclosurePct.toFixed(1) })}
       </p>
     </div>
   {/if}

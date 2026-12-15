@@ -480,6 +480,7 @@ describe('fastify API', () => {
     expect(body.invoice.receiveLabel).toMatch(/^OST \S+ U302 A9F$/);
     expect(body.invoice.amountSat).toBe(1_000_000); // $500 @ $50k/BTC
     expect(body.invoice.fiatLockedBasis).toBe(50_000);
+    expect(body.invoice.cadPerBtc).toBe(50_000);
     expect(body.invoice.expiresAt).toBeTruthy();
   });
 
@@ -516,6 +517,8 @@ describe('fastify API', () => {
     expect(a.json().created).toBe(true);
     expect(b.json().created).toBe(false);
     expect(b.json().invoice.referenceCode).toBe(a.json().invoice.referenceCode);
+    expect(a.json().invoice.cadPerBtc).toBe(50_000);
+    expect(b.json().invoice.cadPerBtc).toBe(a.json().invoice.cadPerBtc);
   });
 
   it('POST payments/confirm posts the confirmed amount to the AR ledger', async () => {

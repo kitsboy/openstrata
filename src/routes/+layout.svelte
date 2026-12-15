@@ -109,7 +109,7 @@
 {:else}
 <div class="flex min-h-screen flex-col mesh-bg">
   <a class="skip-link" href="#main-content">{$copy.skipToContent}</a>
-  <header class="no-print sticky top-0 z-50 border-b border-border bg-surface-2/80 backdrop-blur-md">
+  <header class="no-print sticky top-0 z-50 min-w-0 border-b border-border bg-surface-2/80 backdrop-blur-md">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
       <a href="/" class="flex items-center gap-3 no-underline group shrink-0">
         <BrandMark size={28} />

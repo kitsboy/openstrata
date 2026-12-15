@@ -1,9 +1,20 @@
 # Current Status — OpenStrata
 
-**Site/product version:** v0.3.69
+**Site/product version:** v0.3.70
 **Backend API version:** v0.3.28
 **Last Updated:** 2026-12-14
 **Domain:** openstrata.giveabit.io
+
+## Recent milestone — a dated market spot, a still pitch walk, a scrolling pay dock (site, `0.3.70`)
+
+- **Market spot.** Signed out, `src/lib/api/cad-rate.ts` asks mempool.space for a CAD price and publishes it as `market` with an as-of time. A failed or non-positive answer stays on the sample `96_500` and is never badged live. The sparkline still draws a path only for the sample. The host path is unchanged.
+- **Quote rate.** `POST /api/v1/payments/quote` returns `cadPerBtc` when the integer used for the sats is positive. Migration `0010_payment_quote_rate.sql` stores it. A replay returns the stored rate. Zero and older rows omit the field. Checkout labels the locked figure Sample, Market, or Host, and a server echo replaces the lock with the host rate.
+- **Pitch walk.** It stays on the sample until the visitor presses play. A signed-in session, a host rate, and a market spot are not walked. The green dot is only for a signed-in session.
+- **Pay dock.** The strip scrolls inside itself. A fade appears only on an edge that is still clipped. The page does not grow.
+- **Copy.** Nineteen catalog keys in all nine locales for the rate pair, the market note, the DCA form, the rail names, and the pitch play control. Drafts.
+- **Sitemap.** `lastmod` is the newest git date of the route file and its direct data imports, one level, excluding i18n, locales, and components. `/search` stays out.
+- Verified: **897 frontend tests across 94 files**, Svelte check 0/0, translation audit **2167** English keys, backend rails and server tests **61**. Browser at 1221px and 390px: the dock scrolls and the warning and E-transfer can each be brought fully into view. Tools and a demo checkout showed Market at **$66,032**, matching the mempool.space CAD field, with no sample path. With that feed blocked, the pitch pill held **$96,500** until Play, then moved, and the green dot stayed off. Not verified: native-speaker review, BC legal review, a public API host, field Core Web Vitals.
+- The public API host was not deployed. Pushing `main` deploys the static site only. The self-hosted backend still waits on tailnet, bitcoind, and LND.
 
 ## Recent milestone — one CAD/BTC figure, labelled as sample or host (site, `0.3.69`)
 

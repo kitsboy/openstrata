@@ -1,5 +1,17 @@
 # OpenStrata — Last Updated 2026-12-14 by Grok
 
+Brief: v0.3.70 labels a mempool.space CAD spot as Market, keeps the sample pitch walk still until Play, and lets the pay dock scroll instead of clipping. Native-speaker review, a public API host, and field Core Web Vitals remain open.
+
+Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.
+
+> Signed-out tiles ask mempool.space for CAD and show that figure as Market, with the time it arrived. If the feed does not answer, the sample `96_500` stays and is not badged live. A quote now returns and stores the rate its sats used. The pitch walk moves only after Play, and never over a host or market figure. The pay dock scrolls inside the page.
+>
+> **Verified:** 897 frontend tests across 94 files, Svelte check 0/0, translation audit 2167 keys, backend rails and server tests 61. Browser at 1221px and 390px for the dock; Market $66,032 matching the feed on the tools tiles and a demo checkout; the sample walk frozen, then moving, with the feed blocked. Not verified: a public API host, native-speaker review, BC legal review, field Core Web Vitals.
+
+---
+
+# OpenStrata — Last Updated 2026-12-14 by Grok
+
 Brief: v0.3.69 gives every rate tile one CAD/BTC figure, labels it Sample or Host, and says what custody is today. Human translation review, a live host, and field Core Web Vitals remain open.
 
 Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.

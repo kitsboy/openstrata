@@ -1738,7 +1738,12 @@ export async function buildServer(
           fiatLockedBasis: request.fiatLockedBasis || undefined,
           amountSat: request.amountSat || undefined,
           expiresAt: request.expiresAt,
-          status: request.status
+          status: request.status,
+          // Stored rate only. A replay must not substitute the rate resolved now,
+          // and a missing/non-positive rate must not be echoed as zero.
+          ...(request.cadPerBtc != null && request.cadPerBtc > 0
+            ? { cadPerBtc: request.cadPerBtc }
+            : {})
         };
         return { ok: true, created, invoice };
       } catch (err) {

@@ -26,10 +26,45 @@
 	const due = $derived(balance(unit));
 	const pastDue = $derived(due.arrears + due.late + due.fine + due.levy > 0);
 	const settled = $derived(due.total === 0);
+
+	// A flex child's min-width:auto is its content size, so this row widens the
+	// page instead of scrolling. The fades only appear once it actually clips.
+	function trackSlabScroll(node: HTMLElement) {
+		const sync = () => {
+			const hidden = node.scrollWidth - node.clientWidth;
+			// The right fade tracks leftover scroll, so it does not cover the
+			// warning once that chip has been scrolled into view.
+			node.classList.toggle('slab-scroll-fade-right', hidden > 1 && node.scrollLeft < hidden - 1);
+			node.classList.toggle('slab-scroll-fade-left', node.scrollLeft > 1);
+		};
+		sync();
+		// jsdom has no ResizeObserver. The scroll listener still updates the fade.
+		// Child boxes are observed because a font load widens the chips without
+		// changing the row's own box, and ResizeObserver would otherwise stay quiet.
+		const Observer = globalThis.ResizeObserver;
+		const observer = Observer ? new Observer(sync) : null;
+		if (observer) {
+			observer.observe(node);
+			for (const child of node.children) observer.observe(child);
+		}
+		node.addEventListener('scroll', sync, { passive: true });
+		window.addEventListener('resize', sync);
+		document.fonts?.ready.then(sync).catch(() => {});
+		return {
+			destroy() {
+				observer?.disconnect();
+				node.removeEventListener('scroll', sync);
+				window.removeEventListener('resize', sync);
+			}
+		};
+	}
 </script>
 
-<div class="border-t border-slab-line bg-slab text-slab-ink">
-	<div class="slab-scroll mx-auto flex max-w-7xl items-center gap-3 overflow-x-auto px-4 py-2 sm:px-6">
+<div class="min-w-0 max-w-full border-t border-slab-line bg-slab text-slab-ink">
+	<div
+		class="slab-scroll mx-auto flex min-w-0 w-full max-w-7xl items-center gap-3 overflow-x-auto px-4 py-2 sm:px-6"
+		use:trackSlabScroll
+	>
 		<span class="shrink-0 text-[10px] font-bold uppercase tracking-[0.16em] text-slab-faint">Pay fees</span>
 
 		<a

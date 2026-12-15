@@ -20,6 +20,8 @@ import {
   type Rail
 } from '../src/rails/rails.js';
 import { SITE_SLUG, isReceiveLabelFor } from '../src/rails/receive-label.js';
+import { fromInvoice, getOrCreateQuote, toPaymentRequest } from '../src/rails/payment-request.js';
+import { MemPaymentRequestStore } from './memstore.js';
 
 const LNURL = bech32Encode('lnurl', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
@@ -147,6 +149,105 @@ describe('quoting + reconciliation reference', () => {
     expect(satsFromCadBasis(50_000, 50_000)).toBe(1_000_000);
     expect(satsFromCadBasis(10_000, 100_000)).toBe(100_000);
     expect(satsFromCadBasis(50_000, 0)).toBe(0);
+  });
+
+  it('echoes the CAD-per-BTC rate a lightning quote used for sats', () => {
+    const now = new Date('2026-08-25T16:00:00Z');
+    const inv = quotePayment(seed, LNURL, now, 96_500);
+    expect(inv.cadPerBtc).toBe(96_500);
+    expect(inv.amountSat).toBe(satsFromCadBasis(50_000, 96_500));
+
+    const unset = quotePayment(seed, LNURL, now, 0);
+    expect(unset.amountSat).toBe(satsFromCadBasis(50_000, 0));
+    expect(unset.cadPerBtc).toBeUndefined();
+    expect(unset).not.toHaveProperty('cadPerBtc');
+  });
+
+  it('echoes a positive rate on fiat quotes and omits a zero rate', () => {
+    const quoted = quotePayment(
+      { ...seed, rail: 'fiat' },
+      'Operating Fund — Interac',
+      new Date(),
+      96_500
+    );
+    expect(quoted.cadPerBtc).toBe(96_500);
+    const unset = quotePayment(
+      { ...seed, rail: 'fiat' },
+      'Operating Fund — Interac',
+      new Date(),
+      0
+    );
+    expect(unset).not.toHaveProperty('cadPerBtc');
+  });
+
+  it('copies a locked rate onto the payment request and does not invent zero', () => {
+    const locked = quotePayment(seed, LNURL, new Date(), 96_500);
+    const request = fromInvoice(
+      {
+        refId: seed.refId,
+        unitRef: seed.unitRef,
+        communityId: seed.communityId,
+        rail: seed.rail,
+        amountBasis: seed.amountBasis,
+        currency: seed.currency,
+        referenceCode: locked.referenceCode
+      },
+      locked
+    );
+    expect(request.cadPerBtc).toBe(96_500);
+
+    const unset = quotePayment(seed, LNURL, new Date(), 0);
+    const missing = fromInvoice(
+      {
+        refId: seed.refId,
+        unitRef: seed.unitRef,
+        communityId: seed.communityId,
+        rail: seed.rail,
+        amountBasis: seed.amountBasis,
+        currency: seed.currency,
+        referenceCode: unset.referenceCode
+      },
+      unset
+    );
+    expect(missing.cadPerBtc).toBeUndefined();
+    expect(missing).not.toHaveProperty('cadPerBtc');
+    expect(
+      toPaymentRequest({
+        refId: 'x',
+        unitRef: '1',
+        communityId: 'c',
+        rail: 'lightning',
+        amountBasis: 1,
+        currency: 'CAD',
+        recipient: LNURL,
+        referenceCode: 'pay-x'
+      })
+    ).not.toHaveProperty('cadPerBtc');
+  });
+
+  it('replays the stored rate instead of a rate resolved later', async () => {
+    const store = new MemPaymentRequestStore();
+    const quoteSeed = {
+      refId: seed.refId,
+      unitRef: seed.unitRef,
+      communityId: seed.communityId,
+      rail: seed.rail,
+      amountBasis: seed.amountBasis,
+      currency: seed.currency,
+      recipient: LNURL
+    };
+    const first = await getOrCreateQuote(store, quoteSeed, () =>
+      quotePayment(seed, LNURL, new Date(), 96_500)
+    );
+    expect(first.created).toBe(true);
+    expect(first.request.cadPerBtc).toBe(96_500);
+
+    const replay = await getOrCreateQuote(store, quoteSeed, () =>
+      quotePayment(seed, LNURL, new Date(), 50_000)
+    );
+    expect(replay.created).toBe(false);
+    expect(replay.request.cadPerBtc).toBe(96_500);
+    expect(replay.request.amountSat).toBe(first.request.amountSat);
   });
 });
 

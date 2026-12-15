@@ -8,25 +8,55 @@
   import Icon from './Icon.svelte';
   import Skeleton from './Skeleton.svelte';
 
-  const RAIL_META: Record<string, { label: string; icon: 'coins' | 'bitcoin' | 'lightning' | 'shield' | 'rss' }> = {
-    fiat: { label: 'Fiat', icon: 'coins' },
-    onchain: { label: 'Bitcoin', icon: 'bitcoin' },
-    lightning: { label: 'Lightning', icon: 'lightning' },
-    liquid: { label: 'Liquid', icon: 'coins' },
-    paynym_bip47: { label: 'PayNym', icon: 'shield' },
-    nostr: { label: 'Nostr', icon: 'rss' }
+  type ShownRateSource = 'sample' | 'loading' | 'host' | 'unavailable' | 'market';
+  type RailIcon = 'coins' | 'bitcoin' | 'lightning' | 'shield' | 'rss';
+  type RailLabels = {
+    railFiat: string;
+    railBitcoin: string;
+    railLightning: string;
+    railLiquid: string;
+    railPaynym: string;
+    railNostr: string;
   };
+
+  const RAIL_ICONS: Record<string, RailIcon> = {
+    fiat: 'coins',
+    onchain: 'bitcoin',
+    lightning: 'lightning',
+    liquid: 'coins',
+    paynym_bip47: 'shield',
+    nostr: 'rss'
+  };
+
+  /** `market` may land before this worktree's CadRateSource lists it. */
+  function shownSource(source: string): ShownRateSource {
+    if (source === 'host' || source === 'loading' || source === 'unavailable' || source === 'market') return source;
+    return 'sample';
+  }
+
+  function railLabel(key: string, labels: RailLabels): string {
+    switch (key) {
+      case 'fiat': return labels.railFiat;
+      case 'onchain': return labels.railBitcoin;
+      case 'lightning': return labels.railLightning;
+      case 'liquid': return labels.railLiquid;
+      case 'paynym_bip47': return labels.railPaynym;
+      case 'nostr': return labels.railNostr;
+      default: return key;
+    }
+  }
 
   onMount(() => ensureCadRate());
 
   const snapshot = $derived($cadRate);
-  const loading = $derived(snapshot.source === 'loading');
+  const source = $derived(shownSource(snapshot.source));
+  const loading = $derived(source === 'loading');
   const railMap = $derived(snapshot.rails ?? DEMO_RAILS);
   const enabled = $derived(Object.entries(railMap).filter(([, rail]) => rail.enabled));
   const disabledNames = $derived(
     Object.entries(railMap)
       .filter(([, rail]) => !rail.enabled)
-      .map(([key]) => RAIL_META[key]?.label ?? key)
+      .map(([key]) => railLabel(key, $copy))
       .join(', ')
   );
 </script>
@@ -36,11 +66,13 @@
     <div>
       <h3 class="font-bold text-slate-800 flex items-center gap-2">
         <Icon name="bitcoin" class="h-4 w-4 text-bitcoin" /> {$copy.railsTitle}
-        {#if snapshot.source === 'host'}
+        {#if source === 'host'}
           <span class="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success uppercase">{$copy.liveLabel}</span>
-        {:else if snapshot.source === 'sample'}
+        {:else if source === 'market'}
+          <span class="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-bold text-slate-500 uppercase">{$copy.rateMarket}</span>
+        {:else if source === 'sample'}
           <span class="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-bold text-slate-500 uppercase">{$copy.rateSample}</span>
-        {:else if snapshot.source === 'unavailable'}
+        {:else if source === 'unavailable'}
           <span class="rounded-full bg-warning/10 px-2 py-0.5 text-[10px] font-bold text-warning uppercase">{$copy.rateUnavailable}</span>
         {/if}
       </h3>
@@ -69,22 +101,27 @@
       <div class="mt-3 flex flex-wrap gap-2">
         {#each enabled as [key]}
           <span class="flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-bold text-success">
-            <Icon name={RAIL_META[key]?.icon ?? 'coins'} class="h-3 w-3" />{RAIL_META[key]?.label ?? key}
+            <Icon name={RAIL_ICONS[key] ?? 'coins'} class="h-3 w-3" />{railLabel(key, $copy)}
           </span>
         {/each}
       </div>
 
-      {#if snapshot.source === 'host' && disabledNames}
+      {#if source === 'host' && disabledNames}
         <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
           <Icon name="alert" class="h-3 w-3 shrink-0" />
           {fill($copy.railsOff, { names: disabledNames })}
         </p>
-      {:else if snapshot.source === 'unavailable'}
+      {:else if source === 'unavailable'}
         <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
           <Icon name="alert" class="h-3 w-3 shrink-0" />
           {$copy.rateUnavailable}
         </p>
-      {:else if snapshot.source === 'sample'}
+      {:else if source === 'market'}
+        <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+          <Icon name="alert" class="h-3 w-3 shrink-0" />
+          {$copy.rateMarketNote}
+        </p>
+      {:else if source === 'sample'}
         <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
           <Icon name="alert" class="h-3 w-3 shrink-0" />
           {$copy.railsSampleNote}

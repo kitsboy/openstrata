@@ -25,6 +25,7 @@ interface Row {
   invoice: string;
   fiat_locked_basis: number;
   amount_sat: number;
+  cad_per_btc: number | null;
   expires_at: string | null;
   status: string;
   created_at: string;
@@ -54,6 +55,8 @@ export class PostgresPaymentRequestStore implements PaymentRequestStore {
       invoice: row.invoice,
       fiatLockedBasis: row.fiat_locked_basis,
       amountSat: row.amount_sat,
+      // NULL is unknown. Do not coerce it to 0 — that would later echo as a rate.
+      ...(row.cad_per_btc == null ? {} : { cadPerBtc: row.cad_per_btc }),
       expiresAt: row.expires_at ?? undefined,
       status: row.status as PaymentRequestStatus,
       createdAt: row.created_at
@@ -86,8 +89,9 @@ export class PostgresPaymentRequestStore implements PaymentRequestStore {
     await this.pool.query(
       `INSERT INTO payment_request
          (ref_id, unit_ref, community_id, rail, reference_code, amount_basis,
-          currency, recipient, invoice, fiat_locked_basis, amount_sat, expires_at, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+          currency, recipient, invoice, fiat_locked_basis, amount_sat, expires_at, status,
+          cad_per_btc)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
        ON CONFLICT (community_id, ref_id, unit_ref, rail) DO NOTHING`,
       [
         req.refId,
@@ -102,7 +106,8 @@ export class PostgresPaymentRequestStore implements PaymentRequestStore {
         req.fiatLockedBasis,
         req.amountSat,
         req.expiresAt ?? null,
-        req.status
+        req.status,
+        req.cadPerBtc != null && req.cadPerBtc > 0 ? req.cadPerBtc : null
       ]
     );
   }

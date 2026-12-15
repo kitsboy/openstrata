@@ -7,10 +7,12 @@ import {
   sampleRatePath
 } from './cad-rate';
 
-function harness(now = new Date('2026-10-31T12:00:00Z')) {
+function harness(now = new Date('2026-10-31T12:00:00Z'), withMarket = false) {
   let listener: ((session: { status: 'booting' | 'signed-out' | 'signed-in' }) => void) | null = null;
   let resolveFetch: (value: { cadPerBtc: number; rails: Record<string, { enabled: boolean }> }) => void = () => {};
   let rejectFetch: (error: unknown) => void = () => {};
+  let resolveMarket: (value: number | null) => void = () => {};
+  let rejectMarket: (error: unknown) => void = () => {};
   const controller = createCadRateController({
     subscribe: (run) => {
       listener = run;
@@ -23,6 +25,13 @@ function harness(now = new Date('2026-10-31T12:00:00Z')) {
         resolveFetch = resolve;
         rejectFetch = reject;
       }),
+    fetchMarket: withMarket
+      ? () =>
+          new Promise((resolve, reject) => {
+            resolveMarket = resolve;
+            rejectMarket = reject;
+          })
+      : undefined,
     now: () => now
   });
   return {
@@ -36,6 +45,12 @@ function harness(now = new Date('2026-10-31T12:00:00Z')) {
     },
     reject(error: unknown) {
       rejectFetch(error);
+    },
+    resolveMarket(value: number | null) {
+      resolveMarket(value);
+    },
+    rejectMarket(error: unknown) {
+      rejectMarket(error);
     }
   };
 }
@@ -120,6 +135,66 @@ describe('createCadRateController', () => {
     await flush();
     emit('signed-out');
     expect(get(store)).toMatchObject({ cadPerBtc: DEMO_CAD_PER_BTC, source: 'sample', asOf: null });
+    stop();
+  });
+
+  it('publishes a dated market spot for a signed-out session', async () => {
+    const now = new Date('2026-10-31T12:00:00Z');
+    const { store, emit, resolveMarket, stop } = harness(now, true);
+    emit('signed-out');
+    expect(get(store)).toMatchObject({ cadPerBtc: DEMO_CAD_PER_BTC, source: 'sample', asOf: null });
+    resolveMarket(120_000);
+    await flush();
+    expect(get(store)).toEqual({
+      cadPerBtc: 120_000,
+      source: 'market',
+      asOf: now,
+      rails: null
+    });
+    stop();
+  });
+
+  it('leaves the sample figure when the public spot rejects', async () => {
+    const rejected = harness(new Date('2026-10-31T12:00:00Z'), true);
+    rejected.emit('signed-out');
+    rejected.rejectMarket(new Error('down'));
+    await flush();
+    expect(get(rejected.store)).toEqual({
+      cadPerBtc: DEMO_CAD_PER_BTC,
+      source: 'sample',
+      asOf: null,
+      rails: null
+    });
+    rejected.stop();
+
+    const empty = harness(new Date('2026-10-31T12:00:00Z'), true);
+    empty.emit('signed-out');
+    empty.resolveMarket(0);
+    await flush();
+    expect(get(empty.store)).toEqual({
+      cadPerBtc: DEMO_CAD_PER_BTC,
+      source: 'sample',
+      asOf: null,
+      rails: null
+    });
+    empty.stop();
+  });
+
+  it('does not let a late market spot overwrite a host rate', async () => {
+    const now = new Date('2026-10-31T12:00:00Z');
+    const { store, emit, resolve, resolveMarket, stop } = harness(now, true);
+    emit('signed-out');
+    emit('signed-in');
+    resolve({ cadPerBtc: 110_000, rails: { lightning: { enabled: true } } });
+    await flush();
+    resolveMarket(120_000);
+    await flush();
+    expect(get(store)).toEqual({
+      cadPerBtc: 110_000,
+      source: 'host',
+      asOf: now,
+      rails: { lightning: { enabled: true } }
+    });
     stop();
   });
 });

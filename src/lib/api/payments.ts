@@ -59,6 +59,8 @@ export interface PaymentQuote {
   invoice?: string;
   fiatLockedBasis?: number;
   amountSat?: number;
+  /** CAD per BTC the host used for these sats. Absent when the quote locked none. */
+  cadPerBtc?: number;
   expiresAt?: string;
   status: string;
 }

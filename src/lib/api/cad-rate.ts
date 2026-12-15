@@ -1,10 +1,12 @@
 /**
  * One CAD-per-BTC figure for every rate tile.
  *
- * Demo mode shows DEMO_CAD_PER_BTC. A signed-in session reads
- * /api/v1/rails/status once; a later response from an older session is
- * dropped. Signing out puts the sample figure back. A failed or empty host
- * rate is `unavailable`, so a tile cannot badge the sample number as live.
+ * Signed out, mempool.space supplies a dated public spot (`market`). If that
+ * feed does not answer, the tile keeps DEMO_CAD_PER_BTC as `sample`. `market`
+ * is not a host rate and has no sparkline history. A signed-in session reads
+ * /api/v1/rails/status once; a later response from an older generation is
+ * dropped. A failed or empty host rate is `unavailable`, so a tile cannot
+ * badge the sample number as live.
  */
 
 import { writable, type Writable } from 'svelte/store';
@@ -23,14 +25,14 @@ export const DEMO_RAILS: RailsStatus['rails'] = {
   nostr: { enabled: false }
 };
 
-export type CadRateSource = 'sample' | 'loading' | 'host' | 'unavailable';
+export type CadRateSource = 'sample' | 'loading' | 'host' | 'market' | 'unavailable';
 
 export interface CadRateSnapshot {
   cadPerBtc: number;
   source: CadRateSource;
-  /** Set only when source is `host`. */
+  /** Set when source is `host` or `market`. */
   asOf: Date | null;
-  /** Null in sample mode — callers fall back to DEMO_RAILS. */
+  /** Host rail flags. Null otherwise — callers fall back to DEMO_RAILS. */
   rails: RailsStatus['rails'] | null;
 }
 
@@ -65,16 +67,37 @@ export function createCadRateController(deps: {
   store?: Writable<CadRateSnapshot>;
   subscribe: (run: (session: Pick<AuthSession, 'status'>) => void) => () => void;
   fetchStatus: () => Promise<StatusResult>;
+  /** Public spot for a signed-out visitor. Omit to stay on the sample figure. */
+  fetchMarket?: () => Promise<number | null>;
   now?: () => Date;
 }): { store: Writable<CadRateSnapshot>; stop: () => void } {
   const store = deps.store ?? writable(sampleSnapshot());
   const now = deps.now ?? (() => new Date());
   let generation = 0;
+  let signedIn = false;
 
   const stop = deps.subscribe((session) => {
     const gen = ++generation;
-    if (session.status !== 'signed-in') {
+    signedIn = session.status === 'signed-in';
+    if (!signedIn) {
       store.set(sampleSnapshot());
+      if (!deps.fetchMarket) return;
+      deps.fetchMarket().then(
+        (value) => {
+          // Sign-in, or a newer sign-out, bumps generation and drops this.
+          if (gen !== generation || signedIn) return;
+          if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return;
+          store.set({
+            cadPerBtc: Math.round(value),
+            source: 'market',
+            asOf: now(),
+            rails: null
+          });
+        },
+        () => {
+          // Rejection leaves the sample snapshot already set.
+        }
+      );
       return;
     }
     store.update((current) => ({
@@ -112,6 +135,26 @@ export const cadRate = writable<CadRateSnapshot>(sampleSnapshot());
 let started = false;
 let stopWatch: (() => void) | null = null;
 
+const PUBLIC_SPOT_URL = 'https://mempool.space/api/v1/prices';
+const PUBLIC_SPOT_TIMEOUT_MS = 4_000;
+
+/** CAD field from mempool.space, or null when the feed does not answer. */
+async function fetchPublicSpot(): Promise<number | null> {
+  try {
+    const res = await fetch(PUBLIC_SPOT_URL, {
+      signal: AbortSignal.timeout(PUBLIC_SPOT_TIMEOUT_MS),
+      headers: { accept: 'application/json' }
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { CAD?: unknown };
+    const cad = Number(body?.CAD);
+    if (!Number.isFinite(cad) || cad <= 0) return null;
+    return cad;
+  } catch {
+    return null;
+  }
+}
+
 /** One subscription for the whole page. Safe to call from every tile. */
 export function ensureCadRate(): void {
   if (started) return;
@@ -119,7 +162,8 @@ export function ensureCadRate(): void {
   stopWatch = createCadRateController({
     store: cadRate,
     subscribe: (run) => auth.subscribe((session) => run(session)),
-    fetchStatus: () => fetchRailsStatus()
+    fetchStatus: () => fetchRailsStatus(),
+    fetchMarket: fetchPublicSpot
   }).stop;
 }
 

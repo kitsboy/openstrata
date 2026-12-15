@@ -429,7 +429,7 @@
            one printed artifact, so everything above it carries `no-print`. -->
       <div class="no-print">
       <DemoBanner />
-      <div class="sticky top-[72px] z-30 mb-4 max-sm:top-16"><PayRail /></div>
+      <div class="sticky top-[72px] z-30 mb-4 min-w-0 max-sm:top-16"><PayRail /></div>
       <ResumeChip />
       <section class="welcome-row">
         <div><div class="date-kicker">{formatDate(new Date(), $locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} <span class:demo={!liveMode} class="live-pill"><span class="status-dot"></span> {liveMode ? $copy.live : $copy.demo}</span></div><h1>{greeting}</h1><p>{$copy.subtitle}</p><button class="tour-replay" type="button" onclick={() => (showTour = true)}><Icon name="spark" class="h-3 w-3" />{$copy.tourReplay}</button></div>

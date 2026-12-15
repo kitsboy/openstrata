@@ -22,6 +22,8 @@ export interface PaymentRequest {
   invoice: string;
   fiatLockedBasis: number;
   amountSat: number;
+  /** CAD per BTC locked with the quote. Absent when unknown — never a stand-in zero. */
+  cadPerBtc?: number;
   expiresAt?: string;
   status: PaymentRequestStatus;
   createdAt: string;
@@ -62,11 +64,13 @@ export interface QuoteSeed {
   referenceCode: string;
   fiatLockedBasis?: number;
   amountSat?: number;
+  /** Copied from the invoice when the quote locked a positive rate. */
+  cadPerBtc?: number;
   expiresAt?: string;
 }
 
 export function toPaymentRequest(seed: QuoteSeed, now = new Date().toISOString()): PaymentRequest {
-  return {
+  const request: PaymentRequest = {
     refId: seed.refId,
     unitRef: seed.unitRef,
     communityId: seed.communityId,
@@ -82,6 +86,9 @@ export function toPaymentRequest(seed: QuoteSeed, now = new Date().toISOString()
     status: 'quoted',
     createdAt: now
   };
+  // Missing stays unknown. A non-positive rate is not locked, so it is not stored.
+  if (seed.cadPerBtc !== undefined && seed.cadPerBtc > 0) request.cadPerBtc = seed.cadPerBtc;
+  return request;
 }
 
 export function fromInvoice(
@@ -94,7 +101,8 @@ export function fromInvoice(
     invoice: invoice.invoice,
     fiatLockedBasis: invoice.fiatLockedBasis,
     amountSat: invoice.amountSat,
-    expiresAt: invoice.expiresAt
+    expiresAt: invoice.expiresAt,
+    cadPerBtc: invoice.cadPerBtc
   });
 }
 
