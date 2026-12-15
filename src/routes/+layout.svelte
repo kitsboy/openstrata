@@ -197,18 +197,34 @@
   </nav>
 
   <footer class="no-print border-t border-border bg-surface-2">
-    <div class="mx-auto max-w-7xl px-6 py-14">
-      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="lg:col-span-1">
-          <div class="flex items-center gap-3 mb-4"><BrandMark size={24} /><span class="font-bold text-slate-800">OpenStrata</span></div>
-          <p class="text-sm text-slate-500 leading-relaxed">{$copy.footerTag}</p>
-          <div class="mt-5 flex items-center gap-3">{#each socialLinks as link}<a href={link.href} class="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-slate-500 no-underline hover:border-brand-300 hover:text-brand-600 hover:bg-brand-50 transition-all" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={link.label} title={link.label}><Icon name={link.icon} class="h-4 w-4" /></a>{/each}</div>
+    <div class="mx-auto max-w-[1120px] px-5 py-8 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-3">
+          <div class="mb-3 flex items-center gap-2.5"><BrandMark size={22} /><span class="text-[15px] font-bold tracking-tight text-slate-800">OpenStrata</span></div>
+          <p class="max-w-xs text-[13px] leading-relaxed text-slate-500">{$copy.footerTag}</p>
+          <div class="mt-4 flex items-center gap-2">{#each socialLinks as link}<a href={link.href} class="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-slate-500 no-underline transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={link.label} title={link.label}><Icon name={link.icon} class="h-3.5 w-3.5" /></a>{/each}</div>
         </div>
-        <div><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-4">{$copy.product}</h3><ul class="space-y-2.5">{#each navItems as item}<li><a href={item.href} class="text-sm text-slate-500 no-underline hover:text-brand-600 transition-colors">{item.label}</a></li>{/each}</ul></div>
-        <div><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-4">{$copy.jurisdiction}</h3><ul class="space-y-2.5">{#each jurisdictions as j}<li class="flex items-center gap-2 text-sm {j.active ? 'text-slate-600' : 'text-slate-400'}"><span>{j.flag}</span><span>{j.name}</span>{#if j.active}<span class="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success uppercase">{$copy.liveStatus}</span>{:else}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-400 uppercase">{$copy.soonStatus}</span>{/if}</li>{/each}</ul></div>
-        <div><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-4">{$copy.resources}</h3><div class="space-y-4"><JobsDropdown /><button class="w-full flex items-center justify-center gap-2 rounded-lg border-2 border-bitcoin/30 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 text-sm font-semibold text-bitcoin hover:border-bitcoin/50 transition-all" onclick={() => (donateOpen = true)}><Icon name="bitcoin" class="h-4 w-4" /><Icon name="lightning" class="h-4 w-4" /> {$copy.donate} BTC/LN</button><a href="mailto:hello@giveabit.io" class="flex items-center gap-2 text-sm text-slate-500 no-underline hover:text-brand-600 transition-colors"><Icon name="mail" class="h-4 w-4" /> hello@giveabit.io</a></div></div>
+        <div class="lg:col-span-3">
+          <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.product}</h3>
+          <ul class="space-y-1.5">{#each navItems as item}<li><a href={item.href} class="text-[13px] leading-snug text-slate-600 no-underline transition-colors hover:text-brand-600">{item.label}</a></li>{/each}</ul>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.jurisdiction}</h3>
+          <ul class="space-y-1.5">{#each jurisdictions as j}<li class="flex items-center gap-2 text-[13px] leading-snug {j.active ? 'text-slate-600' : 'text-slate-500'}"><span aria-hidden="true">{j.flag}</span><span>{j.name}</span>{#if j.active}<span class="rounded-full bg-success/10 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-success">{$copy.liveStatus}</span>{:else}<span class="rounded-full bg-surface px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-slate-500">{$copy.soonStatus}</span>{/if}</li>{/each}</ul>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{$copy.resources}</h3>
+          <div class="space-y-3">
+            <JobsDropdown />
+            <button class="flex w-full items-center justify-center gap-2 rounded-lg border border-bitcoin/30 bg-bitcoin/10 px-3 py-2 text-[13px] font-semibold text-bitcoin transition-colors hover:border-bitcoin/50" onclick={() => (donateOpen = true)}><Icon name="bitcoin" class="h-3.5 w-3.5" /><Icon name="lightning" class="h-3.5 w-3.5" /> {$copy.donate} BTC/LN</button>
+            <a href="mailto:hello@giveabit.io" class="flex items-center gap-2 text-[13px] text-slate-600 no-underline transition-colors hover:text-brand-600"><Icon name="mail" class="h-3.5 w-3.5" /> hello@giveabit.io</a>
+          </div>
+        </div>
       </div>
-      <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4"><p class="text-xs text-slate-400">&copy; {currentYear} Give A Bit · OpenStrata v{appVersion} · <a href="/privacy" class="no-underline hover:text-brand-600 transition-colors">{$copy.privacy}</a> · <a href="/terms" class="no-underline hover:text-brand-600 transition-colors">{$copy.terms}</a><br /><span class="text-slate-400">{$copy.footerCookieNotice}</span></p><p class="text-xs text-slate-400 text-center sm:text-right max-w-md">{$copy.bcFirstMvp} {$copy.legalDisclaimer}</p></div>
+      <div class="mt-8 flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+        <p class="text-[12px] leading-relaxed text-slate-500">&copy; {currentYear} Give A Bit · OpenStrata v{appVersion} · <a href="/privacy" class="no-underline transition-colors hover:text-brand-600">{$copy.privacy}</a> · <a href="/terms" class="no-underline transition-colors hover:text-brand-600">{$copy.terms}</a><br />{$copy.footerCookieNotice}</p>
+        <p class="max-w-md text-[12px] leading-relaxed text-slate-500 sm:text-right">{$copy.bcFirstMvp} {$copy.legalDisclaimer}</p>
+      </div>
     </div>
   </footer>
 </div>

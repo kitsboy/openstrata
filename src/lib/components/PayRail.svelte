@@ -20,6 +20,7 @@
 	import { payerUnitId } from '$lib/demo/payer';
 	import { balance, building, getUnit } from '$lib/demo/building';
 	import { money } from '$lib/demo/format';
+	import { copy, fill } from '$lib/i18n';
 	import Icon from './Icon.svelte';
 
 	const unit = $derived(getUnit($payerUnitId));
@@ -61,68 +62,75 @@
 </script>
 
 <div class="min-w-0 max-w-full border-t border-slab-line bg-slab text-slab-ink">
-	<div
-		class="slab-scroll mx-auto flex min-w-0 w-full max-w-7xl items-center gap-3 overflow-x-auto px-4 py-2 sm:px-6"
-		use:trackSlabScroll
-	>
-		<span class="shrink-0 text-[10px] font-bold uppercase tracking-[0.16em] text-slab-faint">Pay fees</span>
-
-		<a
-			href="/pay?unit={unit.id}"
-			class="flex shrink-0 items-baseline gap-2 text-slab-ink no-underline hover:underline"
+	<div class="mx-auto min-w-0 w-full max-w-7xl">
+		<div
+			class="slab-scroll flex min-w-0 items-center gap-3 overflow-x-auto px-4 py-2 sm:px-6"
+			use:trackSlabScroll
 		>
-			<span class="text-xs font-semibold text-slab-muted">Lot {unit.id}</span>
-			<span class="text-lg font-extrabold leading-none tabular-nums">
-				{settled ? 'October is paid' : money(due.total)}
-			</span>
-		</a>
+			<span class="shrink-0 text-[10px] font-bold uppercase tracking-[0.16em] text-slab-faint">{$copy.payDockFees}</span>
 
-		{#if settled}
-			<span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-950">
-				Nothing outstanding
-			</span>
-		{:else}
+			<a
+				href="/pay?unit={unit.id}"
+				class="flex shrink-0 items-baseline gap-2 text-slab-ink no-underline hover:underline"
+			>
+				<span class="text-xs font-semibold text-slab-muted">{fill($copy.payDockLot, { id: unit.id })}</span>
+				<span class="text-lg font-extrabold leading-none tabular-nums">
+					{settled ? $copy.payDockPaid : money(due.total)}
+				</span>
+			</a>
+
+			{#if settled}
+				<span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-950">
+					{$copy.payDockClear}
+				</span>
+			{:else}
+				<span
+					class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold {pastDue
+						? 'bg-rose-50 text-rose-950'
+						: 'bg-slab-raised text-slab-muted'}"
+				>
+					{pastDue ? $copy.payDockArrears : $copy.payDockDue}
+				</span>
+			{/if}
+
+			<span class="h-5 w-px shrink-0 bg-slab-line" aria-hidden="true"></span>
+
+			<nav class="flex shrink-0 items-center gap-1.5" aria-label={$copy.payDockPay}>
+				<a
+					href="/pay?unit={unit.id}&rail=etransfer"
+					class="rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
+				>{$copy.payDockEtransfer}</a>
+				<a
+					href="/pay?unit={unit.id}&rail=bitcoin"
+					class="inline-flex items-center gap-1 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
+				>
+					<Icon name="bitcoin" class="h-3.5 w-3.5 text-slab-accent" />
+					{$copy.railBitcoin}
+				</a>
+				<a
+					href="/pay?unit={unit.id}&rail=lightning"
+					class="inline-flex items-center gap-1 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
+				>
+					<Icon name="lightning" class="h-3.5 w-3.5 text-slab-accent" />
+					{$copy.railLightning}
+				</a>
+			</nav>
+
+			<a
+				href="/pay?unit={unit.id}"
+				class="ml-auto shrink-0 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-bold text-slab-ink no-underline transition-colors hover:bg-slab-line"
+			>{$copy.payDockPay}</a>
+
 			<span
-				class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold {pastDue
-					? 'bg-rose-50 text-rose-950'
-					: 'bg-slab-raised text-slab-muted'}"
+				class="hidden shrink-0 rounded-full bg-slab-raised px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slab-muted sm:inline"
 			>
-				{pastDue ? 'Arrears on this lot' : 'Due Oct 1'}
+				{fill($copy.payDockDemo, { plan: building.plan })}
 			</span>
-		{/if}
-
-		<span class="h-5 w-px shrink-0 bg-slab-line" aria-hidden="true"></span>
-
-		<nav class="flex shrink-0 items-center gap-1.5" aria-label="Pay this lot">
-			<a
-				href="/pay?unit={unit.id}&rail=etransfer"
-				class="rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
-			>E-transfer</a>
-			<a
-				href="/pay?unit={unit.id}&rail=bitcoin"
-				class="inline-flex items-center gap-1 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
-			>
-				<Icon name="bitcoin" class="h-3.5 w-3.5 text-slab-accent" />
-				Bitcoin
-			</a>
-			<a
-				href="/pay?unit={unit.id}&rail=lightning"
-				class="inline-flex items-center gap-1 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-semibold text-slab-ink no-underline transition-colors hover:bg-slab-line"
-			>
-				<Icon name="lightning" class="h-3.5 w-3.5 text-slab-accent" />
-				Lightning
-			</a>
-		</nav>
-
-		<a
-			href="/pay?unit={unit.id}"
-			class="ml-auto shrink-0 rounded-full bg-slab-raised px-3 py-1.5 text-xs font-bold text-slab-ink no-underline transition-colors hover:bg-slab-line"
-		>Pay this lot</a>
-
-		<span
-			class="shrink-0 rounded-full bg-slab-raised px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slab-muted"
-		>
-			{building.plan} · demo invoices, do not send funds
-		</span>
+		</div>
+		<!-- On a phone the warning is its own line. A sideways scroll was the only
+		     way to read "do not send funds", and that is the line that has to be seen. -->
+		<p class="px-4 pb-2 text-xs font-semibold leading-snug text-slab-muted sm:hidden">
+			{fill($copy.payDockDemo, { plan: building.plan })}
+		</p>
 	</div>
 </div>

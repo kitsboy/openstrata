@@ -14,6 +14,39 @@ export type ChangelogRelease = {
 /** Releases with full notes, newest first. */
 export const changelogReleases: ChangelogRelease[] = [
   {
+    "version": "0.3.71",
+    "date": "2026-12-14",
+    "groups": [
+      {
+        "label": "Added",
+        "items": [
+          "Twelve catalog keys in all nine locales for the pay dock (fees, lot, paid, clear, arrears, due, e-transfer, pay, and the demo warning) and the three checkout rail names. These are drafts."
+        ]
+      },
+      {
+        "label": "Changed",
+        "items": [
+          "On viewports under 640px the do-not-send warning is its own line under the amount. The scrolling rail strip and its fades stay.",
+          "The home footer is a brand column plus three link columns, with 13px links, 11px headings and a 12px legal bar. The marketing footer on every other page uses the same width and type, a bitcoin tint on the donate button, and a surface chip for jurisdictions that are not live yet. The RSS chip stays a pill when its column is wide."
+        ]
+      },
+      {
+        "label": "Verified",
+        "items": [
+          "i18n and home tests passed (13). Svelte check 0 errors / 0 warnings. Translation audit of 2179 English keys. Contrast audit of 218 token pairs. In the browser, at 1221px and 390px the page overflow stayed 0. At 390px the warning line was fully on screen. Scrolling the dock brought the desktop warning chip fully into view and the right fade dropped. French showed Payer les charges, Virement Interac, and Bitcoin sur chaîne, and selecting that rail marked it. The e-transfer chip opened /pay with that lot and rail. The home cookie line sat 27px above the phone nav. Not a public API host. Field Core Web Vitals were not measured."
+        ]
+      },
+      {
+        "label": "Known issues",
+        "items": [
+          "THOR (vmi3446772, 100.77.139.2) is on the tailnet and online. Nothing is listening on 8080, 3000, or 8787. Migration 0010 is in the repo and has passed the database gate. It is not applied on a public host, because there is no public host. The API was not opened to the internet.",
+          "Catalog strings are drafts. Native-speaker review and BC legal review were not done.",
+          "The sample 96500 is still the fallback when mempool.space does not answer. Historical receipts keep the rate they locked at ($135,820). Locale files are still mixed line lengths."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.3.70",
     "date": "2026-12-14",
     "groups": [

@@ -34,11 +34,11 @@
     return 'sample';
   }
 
-  const RAILS = [
-    { id: 'fiat', label: 'Fiat (CAD)', icon: 'coins' },
-    { id: 'onchain', label: 'Bitcoin on-chain', icon: 'bitcoin' },
-    { id: 'lightning', label: 'Lightning (LNURL)', icon: 'lightning' }
-  ] as const;
+  const rails = $derived([
+    { id: 'fiat' as const, label: $copy.checkoutRailFiat, icon: 'coins' as const },
+    { id: 'onchain' as const, label: $copy.checkoutRailOnchain, icon: 'bitcoin' as const },
+    { id: 'lightning' as const, label: $copy.checkoutRailLnurl, icon: 'lightning' as const }
+  ]);
 
   onMount(() => {
     ensureCadRate();
@@ -206,7 +206,7 @@
     <div class="mt-3">
       <span class="text-[10px] font-bold text-slate-400 uppercase">{$copy.checkoutRail}</span>
       <div class="mt-1 flex flex-wrap gap-2">
-        {#each RAILS as r}
+        {#each rails as r}
           <button
             class="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-all {rail === r.id ? 'border-bitcoin/40 bg-bitcoin/10 text-bitcoin' : 'border-border bg-surface-2 text-slate-600 hover:border-brand-200'}"
             onclick={() => { rail = r.id; reset(); }}

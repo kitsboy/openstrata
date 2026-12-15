@@ -1,5 +1,17 @@
 # OpenStrata — Last Updated 2026-12-14 by Grok
 
+Brief: v0.3.71 puts the pay dock and checkout rails in the catalog, shows the do-not-send line on a phone, and tightens both footers. THOR is on the tailnet with no API listening. Native-speaker review and field Core Web Vitals remain open.
+
+Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.
+
+> The pay dock and the three checkout buttons read catalog keys in all nine locales. Under 640px the warning sits on its own line. Both footers use 13px links and a 12px legal bar, and every previous link is still there.
+>
+> **Verified:** i18n and home tests 13, Svelte check 0/0, translation audit 2179 keys, contrast 218 pairs. Browser at 1221px and 390px, including French rails and the e-transfer link. Not verified: a public API host, native-speaker review, BC legal review, field Core Web Vitals. THOR answered Tailscale and refused ports 8080, 3000, and 8787.
+
+---
+
+# OpenStrata — Last Updated 2026-12-14 by Grok
+
 Brief: v0.3.70 labels a mempool.space CAD spot as Market, keeps the sample pitch walk still until Play, and lets the pay dock scroll instead of clipping. Native-speaker review, a public API host, and field Core Web Vitals remain open.
 
 Commit: this commit (see `git log -1`). Backend API remains v0.3.28. See `docs/KIMI-HANDOFF.md`.

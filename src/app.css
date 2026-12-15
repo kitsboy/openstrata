@@ -867,11 +867,16 @@ kbd { padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; color
   --orange-text: var(--color-slab-accent);
 }
 
-.site-footer { margin-top: auto; padding: 48px 36px 22px; color: var(--color-slab-muted); background: var(--navy); }
-.footer-top { display: flex; justify-content: space-between; gap: 60px; max-width: 1280px; margin: 0 auto; padding-bottom: 38px; }
-.footer-brand { max-width: 330px; }.footer-lockup { padding: 0; }.footer-lockup .brand-name { color: var(--color-slab-ink); }.footer-lockup .brand-name span { color: var(--color-slab-accent); }.footer-lockup .brand-subtitle { color: var(--color-slab-faint); }.footer-brand p { margin: 20px 0 10px; color: var(--color-slab-muted); font-size: 14px; font-weight: 600; line-height: 1.55; }.footer-note { color: var(--color-slab-faint); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .03em; }
-.footer-links { display: grid; grid-template-columns: repeat(3, 145px); gap: 36px; }.footer-links h3 { margin: 3px 0 16px; color: var(--color-slab-ink); font-size: 10px; font-weight: 800; }.footer-links a { display: block; margin: 0 0 11px; color: var(--color-slab-muted); font-size: 10px; }.footer-links a:hover { color: var(--color-slab-accent); }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); color: var(--color-slab-faint); font-family: 'DM Mono', monospace; font-size: 8px; }.footer-bottom span:last-child { display: flex; gap: 17px; }.footer-bottom a:hover { color: var(--color-slab-ink); }
+.site-footer { margin-top: auto; padding: 40px 32px 24px; color: var(--color-slab-muted); background: var(--navy); }
+.footer-top { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; gap: 40px 56px; max-width: 1120px; margin: 0 auto; padding-bottom: 22px; }
+.footer-brand { max-width: 280px; }.footer-lockup { padding: 0; }.footer-lockup .brand-name { color: var(--color-slab-ink); font-size: 18px; letter-spacing: -.03em; }.footer-lockup .brand-name span { color: var(--color-slab-accent); }.footer-lockup .brand-subtitle { color: var(--color-slab-faint); font-size: 11px; letter-spacing: .04em; }.footer-brand p { margin: 12px 0 8px; color: var(--color-slab-muted); font-size: 13px; font-weight: 500; line-height: 1.5; }.footer-note { color: var(--color-slab-faint); font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .02em; }
+.footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }.footer-links h3 { margin: 0 0 10px; color: var(--color-slab-ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }.footer-links a { display: block; margin: 0 0 7px; color: var(--color-slab-muted); font-size: 13px; line-height: 1.35; text-decoration: none; }.footer-links a:hover { color: var(--color-slab-accent); }
+.footer-links a.rss-chip { display: inline-flex; width: auto; }
+.footer-bottom { display: flex; flex-direction: column; gap: 8px; max-width: 1120px; margin: 0 auto; padding-top: 14px; border-top: 1px solid var(--color-slab-line); color: var(--color-slab-faint); font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; }
+.footer-bottom-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.footer-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.footer-legal, .footer-cookie-notice { margin: 0; max-width: 78ch; }
+.footer-bottom a { color: inherit; text-decoration: none; }.footer-bottom a:hover { color: var(--color-slab-ink); }
 .mobile-nav { display: none; }
 .scrim, .modal-backdrop { position: fixed; inset: 0; z-index: 25; background: rgba(10, 27, 36, .48); backdrop-filter: blur(3px); }
 .modal-backdrop { z-index: 60; display: grid; place-items: center; padding: 20px; }.modal { position: relative; width: min(100%, 450px); padding: 31px; border: 1px solid var(--line); border-radius: 17px; background: var(--color-surface-2); box-shadow: 0 30px 90px rgba(10, 27, 36, .22); }.modal-close { position: absolute; top: 15px; right: 15px; width: 28px; height: 28px; border-radius: 7px; color: var(--muted); background: var(--color-surface-3); font-size: 20px; }.modal-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 21px; border-radius: 12px; color: var(--orange-text); background: color-mix(in srgb, var(--orange) 14%, transparent); font-size: 23px; }.modal h2 { margin: 7px 0 8px; color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: -.8px; }.modal > p { margin: 0 0 23px; color: var(--muted); font-size: 11px; line-height: 1.6; }.modal label { display: block; margin-top: 14px; color: var(--muted); font-size: 10px; font-weight: 800; }.modal input, .modal select { display: block; width: 100%; height: 40px; margin-top: 6px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; outline: 0; color: var(--ink); background: var(--canvas); font-size: 11px; }.modal input:focus, .modal select:focus { border-color: var(--orange-text); }.modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 25px; }.secondary-button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--color-surface-2); font-size: 11px; font-weight: 800; }.secondary-button:hover { border-color: var(--line); background: var(--color-surface-3); }.modal small { display: block; margin-top: 18px; color: var(--faint); font-size: 8px; line-height: 1.5; }.toast { position: fixed; right: 28px; bottom: 28px; z-index: 80; display: flex; align-items: center; gap: 9px; padding: 11px 15px; border: 1px solid rgba(54,185,137,.25); border-radius: 9px; color: var(--success-text); background: var(--color-emerald-50); box-shadow: 0 12px 28px rgba(24,35,43,.12); font-size: 11px; font-weight: 700; }.toast span { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; color: #fff; background: var(--success-text); font-size: 10px; }.toast-error { border-color: rgba(232, 107, 114, .3); color: var(--danger-text); background: var(--color-rose-50); }.toast-error span { background: var(--danger-text); }
@@ -1383,3 +1388,22 @@ html.start-pending .start-choice { display: block !important; }
    tint instead of the hue. */
 .rss-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb, var(--color-slab-accent) 45%, transparent);background:color-mix(in srgb, var(--color-slab-accent) 12%, transparent);color:var(--color-slab-accent);border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700;text-decoration:none}
 .rss-chip:hover{border-color:color-mix(in srgb, var(--color-slab-accent) 70%, transparent);background:color-mix(in srgb, var(--color-slab-accent) 22%, transparent)}
+/* These sit after the 900px and 620px shells. Those one-line queries drop the
+   footer to 9px and pin the link columns at 500px. Same-query rules later in
+   the file win, so the type stays readable on a phone. */
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-brand { max-width: 36rem; }
+  .footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 20px 24px; }
+  .footer-links h3 { font-size: 11px; }
+  .footer-links a { font-size: 13px; }
+}
+@media (max-width: 620px) {
+  .site-footer { padding: 28px 16px 104px; }
+  .footer-top { gap: 22px; padding-bottom: 18px; }
+  .footer-links { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .footer-links > div:last-child { grid-column: 1 / -1; }
+  .footer-links h3 { font-size: 11px; }
+  .footer-links a { font-size: 13px; margin-bottom: 6px; }
+  .footer-bottom { font-size: 12px; }
+}

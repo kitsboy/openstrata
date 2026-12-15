@@ -17,6 +17,7 @@
   import { buildYearSheet } from '$lib/year-sheet';
 
   const appVersion = packageJson.version;
+  const footerYear = new Date().getFullYear();
 
   /**
    * The compliance-health number the card and the gauge share. Both read the
@@ -546,7 +547,62 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-top"><div class="footer-brand"><div class="brand-lockup footer-lockup"><BrandMark size={28} /><div><div class="brand-name">open<span>strata</span></div><div class="brand-subtitle">community operations</div></div></div><p>{$copy.footerTag}</p><span class="footer-note">{$copy.builtEverywhere}</span></div>			<div class="footer-links"><div><h3>{$copy.product}</h3><a href="/">{$copy.overview}</a><a href="/units">{$copy.navUnits}</a><a href="/accounting">{$copy.navAccounting}</a><a href="/pay">{$copy.navPay}</a><a href="/tax">{$copy.navTaxCra}</a><a href="/calendar">{$copy.navCalendar}</a><a href="/meetings">{$copy.navMeetings}</a></div><div><h3>{$copy.trustLegal}</h3><a href="/custody">{$copy.custodyLink}</a><a href="/legal">{$copy.legal}</a><a href="/compliance">{$copy.complianceKb}</a><a href="/templates">{$copy.templates}</a><a href="/faq">{$copy.faqTitle}</a><a href="/privacy">{$copy.privacy}</a><a href="/terms">{$copy.terms}</a></div><div><h3>{$copy.resources}</h3><a href="/blog">{$copy.blogTitle}</a><a href="/changelog">{$copy.changelogLink}</a><a href="/rss">{$copy.rssTitle}</a><a href="/rss.xml" class="rss-chip" title={$copy.subscribeViaRss} aria-label={$copy.subscribeViaRss}><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36zM4 4.44v3.6C12.9 8.04 20 15.1 20 24h3.6C23.6 14.6 13.4 4.44 4 4.44zM4 10.1v3.6c5.7 0 10.3 4.6 10.3 10.3h3.6C17.9 14.9 9.1 10.1 4 10.1z"/></svg> RSS</a><a href="/spec">{$copy.specTitle}</a><a href="mailto:hello@giveabit.io">{$copy.contact}</a></div></div></div><div class="footer-bottom"><span>© 2026 OpenStrata · A Give A Bit project · v{appVersion}</span><span>{$copy.legalDisclaimer}</span><span><a href="/docs">{$copy.status}</a> <a href="https://github.com/kitsboy/openstrata" target="_blank" rel="noopener noreferrer">{$copy.githubLabel} ↗</a></span><span class="footer-cookie-notice">{$copy.footerCookieNotice}</span></div>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-lockup footer-lockup">
+            <BrandMark size={26} />
+            <div>
+              <div class="brand-name">open<span>strata</span></div>
+              <div class="brand-subtitle">community operations</div>
+            </div>
+          </div>
+          <p>{$copy.footerTag}</p>
+          <span class="footer-note">{$copy.builtEverywhere}</span>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h3>{$copy.product}</h3>
+            <a href="/">{$copy.overview}</a>
+            <a href="/units">{$copy.navUnits}</a>
+            <a href="/accounting">{$copy.navAccounting}</a>
+            <a href="/pay">{$copy.navPay}</a>
+            <a href="/tax">{$copy.navTaxCra}</a>
+            <a href="/calendar">{$copy.navCalendar}</a>
+            <a href="/meetings">{$copy.navMeetings}</a>
+          </div>
+          <div>
+            <h3>{$copy.trustLegal}</h3>
+            <a href="/custody">{$copy.custodyLink}</a>
+            <a href="/legal">{$copy.legal}</a>
+            <a href="/compliance">{$copy.complianceKb}</a>
+            <a href="/templates">{$copy.templates}</a>
+            <a href="/faq">{$copy.faqTitle}</a>
+            <a href="/privacy">{$copy.privacy}</a>
+            <a href="/terms">{$copy.terms}</a>
+          </div>
+          <div>
+            <h3>{$copy.resources}</h3>
+            <a href="/blog">{$copy.blogTitle}</a>
+            <a href="/changelog">{$copy.changelogLink}</a>
+            <a href="/rss">{$copy.rssTitle}</a>
+            <a href="/rss.xml" class="rss-chip" title={$copy.subscribeViaRss} aria-label={$copy.subscribeViaRss}><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36zM4 4.44v3.6C12.9 8.04 20 15.1 20 24h3.6C23.6 14.6 13.4 4.44 4 4.44zM4 10.1v3.6c5.7 0 10.3 4.6 10.3 10.3h3.6C17.9 14.9 9.1 10.1 4 10.1z"/></svg> RSS</a>
+            <a href="/spec">{$copy.specTitle}</a>
+            <a href="mailto:hello@giveabit.io">{$copy.contact}</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-row">
+          <span>© {footerYear} OpenStrata · A Give A Bit project</span>
+          <span class="footer-meta">
+            <span>v{appVersion}</span>
+            <a href="/docs">{$copy.status}</a>
+            <a href="https://github.com/kitsboy/openstrata" target="_blank" rel="noopener noreferrer">{$copy.githubLabel} ↗</a>
+          </span>
+        </div>
+        <p class="footer-legal">{$copy.legalDisclaimer}</p>
+        <p class="footer-cookie-notice">{$copy.footerCookieNotice}</p>
+      </div>
     </footer>
   </div>        <nav class="mobile-nav" aria-label={$copy.mobileNavigation}><a href="/" class:active={isActive('/')}><Icon name="home" class="h-4 w-4" />{$copy.overview}</a><a href="/units" class:active={isActive('/units')}><Icon name="building" class="h-4 w-4" />{$copy.buildings}</a><a href="/pay" class:active={isActive('/pay')}><Icon name="lightning" class="h-4 w-4" />{$copy.navPay}</a><a href="/accounting" class:active={isActive('/accounting')}><Icon name="coins" class="h-4 w-4" />{$copy.finances}</a><button aria-expanded={showMobileMenu} onclick={openMobileMenu}><Icon name="menu" class="h-4 w-4" />{$copy.menu}</button></nav>
 </div>

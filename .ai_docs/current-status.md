@@ -1,9 +1,18 @@
 # Current Status — OpenStrata
 
-**Site/product version:** v0.3.70
+**Site/product version:** v0.3.71
 **Backend API version:** v0.3.28
 **Last Updated:** 2026-12-14
 **Domain:** openstrata.giveabit.io
+
+## Recent milestone — catalogued pay dock, checkout rail names, tighter footers (site, `0.3.71`)
+
+- **Pay dock copy.** Fees, lot, paid, clear, arrears, due, e-transfer, pay, and the demo warning read the catalog in all nine locales. Bitcoin and Lightning chips reuse the rail names. Drafts.
+- **Phone warning.** Under 640px, "demo invoices, do not send funds" is a full line under the amount. The strip still scrolls, and a fade shows only while that edge is clipped.
+- **Checkout rails.** The three buttons read Fiat (CAD), Bitcoin on-chain, and Lightning (LNURL) from the catalog. In French the on-chain button is Bitcoin sur chaîne.
+- **Footers.** The home footer and the marketing footer are tighter: 13px links, 11px headings, a 12px legal bar, max width 1120. The donate button uses a bitcoin tint. A jurisdiction that is not live uses a surface chip. The RSS chip stays a pill. Every previous link is still there. The home cookie line clears the phone nav.
+- Verified: i18n and home tests **13 passed**, Svelte check 0/0, translation audit **2179** English keys, contrast **218** pairs. Browser at 1221px and 390px: page overflow 0, phone warning fully visible, desktop warning scrolls into view, French dock and rails, e-transfer opens `/pay?unit=305&rail=etransfer`. Not verified: native-speaker review, BC legal review, a public API host, field Core Web Vitals.
+- **Public API.** THOR `vmi3446772` (100.77.139.2) is online on the tailnet. Health checks on ports 8080, 3000, and 8787 were refused. Nothing was started, and no public URL was set. Migration 0010 remains unapplied on a public host because there is no public host.
 
 ## Recent milestone — a dated market spot, a still pitch walk, a scrolling pay dock (site, `0.3.70`)
 

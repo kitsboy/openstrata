@@ -1,3 +1,19 @@
+## Session — 2026-12-14 (pay-dock copy, checkout rails, footer polish)
+
+**Done:**
+- Site v0.3.71. The pay dock and the three checkout rail buttons read the catalog in all nine locales (12 new keys, drafts). Bitcoin and Lightning on the dock reuse the existing rail names.
+- Under 640px the do-not-send warning is its own line under the amount. The scroll strip and the fades stay. At 390px that line was fully on screen and the page did not widen. At 1221px the chip still scrolls into view, and the right fade drops once it is in.
+- Both footers are tighter. Home: brand plus three columns, 13px links, 11px headings, 12px legal bar, slab line, year from the clock. Marketing pages: same width, bitcoin-tint donate button, surface chip for a jurisdiction that is not live. The RSS chip stays a pill. No link was removed.
+- Verified: i18n and home tests 13 passed, Svelte check 0/0, translation audit 2179 English keys, contrast 218 pairs. Browser: French dock (Payer les charges, Virement Interac, Dû le 1er oct.) and Bitcoin sur chaîne selected. E-transfer opened `/pay?unit=305&rail=etransfer`. Home cookie line cleared the phone nav by 27px.
+
+**Decisions:**
+- The public API was not opened. THOR `vmi3446772` (100.77.139.2) is online. `curl` to ports 8080, 3000, and 8787 was connection refused. Starting a listener, opening ufw, or setting `PUBLIC_API_BASE_URL` would put a real-funds LND host on a new auth surface. Migration 0010 is in the repo and has passed the database gate. It is not applied on a public host.
+- Catalog strings are drafts. Native-speaker review, BC legal review, and field Core Web Vitals were not done and are not claimed.
+- Backend API stays v0.3.28. Pushing `main` deploys the static site only.
+
+**Git State:**
+- This entry travels in the v0.3.71 commit; use `git log -1` and `git log --oneline origin/main..HEAD` for the exact SHA. Backend API remains v0.3.28. Push to `main` is the Cloudflare Pages deploy.
+
 ## Session — 2026-12-14 (market spot, still pitch walk, scrolling pay dock)
 
 **Done:**
